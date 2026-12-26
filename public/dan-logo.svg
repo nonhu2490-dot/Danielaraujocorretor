@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 112" width="380" height="112" fill="none">
+  <defs>
+    <linearGradient id="daGoldMain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCE99F" />
+      <stop offset="48%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#9A7412" />
+    </linearGradient>
+    <linearGradient id="daGoldLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FCE99F" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Architectural Crest (100% Transparent Background) -->
+  <g transform="translate(8, 10)">
+    <!-- Twin High-Rise Coastal Tower Silhouette -->
+    <path d="M18 46 L18 24 L31 15 L44 24 L44 46" stroke="url(#daGoldMain)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.65" />
+    <path d="M44 46 L44 10 L59 2 L74 10 L74 46" stroke="url(#daGoldMain)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M74 46 L74 28 L86 21 L94 28 L94 46" stroke="url(#daGoldMain)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.55" />
+    <!-- Subtle Horizontal Horizon / Roof Beam -->
+    <path d="M8 46 L102 46" stroke="url(#daGoldMain)" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.85" />
+    <!-- Delicate Window Accents on Main Tower -->
+    <line x1="53" y1="16" x2="53" y2="38" stroke="#FCE99F" stroke-width="1.1" stroke-opacity="0.5" />
+    <line x1="59" y1="12" x2="59" y2="38" stroke="#FCE99F" stroke-width="1.1" stroke-opacity="0.7" />
+    <line x1="65" y1="16" x2="65" y2="38" stroke="#FCE99F" stroke-width="1.1" stroke-opacity="0.5" />
+    <!-- Monogram DA -->
+    <text x="55" y="79" text-anchor="middle" font-family="Georgia, 'Playfair Display', 'Times New Roman', serif" font-size="34" font-weight="700" letter-spacing="2.5" fill="url(#daGoldMain)">DA</text>
+    <!-- Foundation Accent Line -->
+    <line x1="16" y1="88" x2="94" y2="88" stroke="url(#daGoldLine)" stroke-width="1.6" />
+  </g>
+
+  <!-- Vertical Gold Hairline Divider -->
+  <line x1="122" y1="20" x2="122" y2="92" stroke="#D4AF37" stroke-opacity="0.4" stroke-width="1.2" />
+
+  <!-- Wordmark -->
+  <text x="139" y="50" font-family="Georgia, 'Playfair Display', 'Times New Roman', serif" font-size="25" font-weight="700" letter-spacing="3" fill="#FFFFFF">DAN</text>
+  <text x="139" y="75" font-family="Georgia, 'Playfair Display', 'Times New Roman', serif" font-size="22" font-weight="400" letter-spacing="3.5" fill="url(#daGoldMain)">ARAÚJO</text>
+  <text x="139" y="92" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.2" font-weight="600" letter-spacing="2.1" fill="#CBD5E1">FORTALEZA - CE · CRECI 28075</text>
+</svg>
