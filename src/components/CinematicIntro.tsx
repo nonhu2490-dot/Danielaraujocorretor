@@ -11,7 +11,7 @@ const EXIT_START_MS = 5350;
 
 export const CinematicIntro: React.FC<CinematicIntroProps> = ({
   onComplete,
-  brandName = 'Dan Araújo',
+  brandName = 'Lucas Sarmento',
 }) => {
   const [phase, setPhase] = useState<'playing' | 'exiting'>('playing');
 
@@ -54,7 +54,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
   };
 
   // Split brand into monumental primary line and refined secondary line
-  const cleanName = brandName.trim() || 'Dan Araújo';
+  const cleanName = brandName.trim() || 'Lucas Sarmento';
   const words = cleanName.split(/\s+/);
   const lastWord = words.length > 1 ? words[words.length - 1] : '';
   const mainTitle = words.length > 1 ? words.slice(0, -1).join(' ') : cleanName;
@@ -76,7 +76,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
   return (
     <AnimatePresence>
       <motion.div
-        key="dan-cinematic-intro"
+        key="lucas-cinematic-intro"
         initial={{ opacity: 1 }}
         animate={{
           opacity: phase === 'exiting' ? 0 : 1,
@@ -490,7 +490,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
               transition={{ duration: 0.8, delay: 4.0, ease: 'easeOut' }}
               className="mt-4 sm:mt-5 text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#D4AF37]/90 font-medium"
             >
-              Fortaleza - CE · CRECI-CE 28075 · Consultor Imobiliário
+              Imperatriz - MA · CRECI-MA 8.354 · Corretor de Imóveis
             </motion.p>
           </div>
         </div>

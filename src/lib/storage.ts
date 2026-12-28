@@ -36,7 +36,7 @@ async function uploadViaDirectClientBlob(file: File): Promise<string> {
   const isVideo = file.type?.startsWith('video/');
   const isImage = file.type?.startsWith('image/');
   const folder = isVideo ? 'videos' : isImage ? 'fotos' : 'anexos';
-  const pathname = `dan-araujo/${folder}/${Date.now()}-${cleanName}`;
+  const pathname = `lucas-sarmento/${folder}/${Date.now()}-${cleanName}`;
 
   const blob = await upload(pathname, file, {
     access: 'public',
@@ -52,7 +52,7 @@ async function uploadViaDirectClientBlob(file: File): Promise<string> {
 }
 
 /**
- * Uploads any file (compressed image, video, PDF, or attachment) to Vercel Blob (store_SgNAy9Ymf4TxrU5m).
+ * Uploads any file (compressed image, video, PDF, or attachment) to Vercel Blob (store_Kwp7cdKO6xH9mIn5).
  * Automatically compresses images before uploading if passed directly via uploadToBlob.
  */
 export async function uploadToBlob(file: File, options?: { skipImageCompression?: boolean }): Promise<string> {

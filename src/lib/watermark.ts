@@ -1,10 +1,12 @@
-const DAN_LOGO_ASSET = '/dan-logo.svg';
+import lucasLogoOficial from '../assets/lucas/lucas-logo-oficial.png';
+
+const LUCAS_LOGO_ASSET = lucasLogoOficial;
 
 /**
  * High-precision watermark & visually-lossless compression engine.
  * - Compresses all photos/images into compact WebP (with JPEG fallback) keeping crisp visual quality.
  * - Preserves alpha transparency for logos/PNGs and keeps SVGs/GIFs untouched.
- * - Stamps the official transparent Dan Araújo (@danmorei.13) monogram cleanly on property photos when enabled.
+ * - Stamps the official transparent Lucas Sarmento (@lucassarmento_corretor) monogram cleanly on property photos when enabled.
  */
 
 export interface WatermarkOptions {
@@ -78,7 +80,7 @@ async function encodeOptimizedCanvas(
 
 export async function applyWatermark(
   imageSource: File | Blob | string,
-  logoUrl: string = DAN_LOGO_ASSET,
+  logoUrl: string = LUCAS_LOGO_ASSET,
   options: WatermarkOptions = {}
 ): Promise<File> {
   const {
@@ -198,7 +200,7 @@ export async function applyWatermark(
               ctx.font = `600 ${fontSize}px "Playfair Display", Georgia, serif`;
               ctx.textAlign = 'right';
               ctx.fillText(
-                'Dan Araújo • @danmorei.13 • CRECI 28075',
+                'Lucas Sarmento • @lucassarmento_corretor • CRECI 8.354',
                 x + targetLogoWidth,
                 y + targetLogoHeight + fontSize + 4
               );
@@ -209,7 +211,7 @@ export async function applyWatermark(
         }
 
         const outBaseName = shouldStampWatermark
-          ? originalName.replace(/\.[^/.]+$/, '') + '-dan-araujo'
+          ? originalName.replace(/\.[^/.]+$/, '') + '-lucas-sarmento'
           : originalName.replace(/\.[^/.]+$/, '');
 
         const compressedFile = await encodeOptimizedCanvas(

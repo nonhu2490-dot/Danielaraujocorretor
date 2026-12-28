@@ -1,16 +1,17 @@
-# Dan Araújo | Consultor Imobiliário (@danmorei.13)
+# Lucas Sarmento | Corretor de Imóveis (@lucassarmento_corretor)
 
-Portal imobiliário oficial de **Dan Araújo (CRECI-CE 28075)**, Especialista Avaliador de Imóveis e Corretor de Imóveis de Alto Padrão em **Fortaleza - CE**.
+Portal imobiliário oficial de **Lucas Sarmento (CRECI-MA 8.354)**, Corretor de Imóveis em **Imperatriz - MA**.
 
-Atuação em **Casas | Apartamentos | Alto Padrão** com foco em imóveis exclusivos (**Meireles**, **Beira-Mar**, **Aldeota**, **Luciano Cavalcante**, **Eusébio**, **Cocó** e **Parquelândia**), além de **aprovação de financiamento bancário**.
+Atuação completa em **Aluguel • Venda • Compra • Administração** com curadoria de casas em condomínio fechado, apartamentos mobiliados e oportunidades reais nos bairros **EcoPark 3**, **Três Poderes**, **Parque das Mansões** e **Jardim Tropical**.
 
 O portal inclui 3 imóveis de demonstração completos que **são ocultados automaticamente assim que o primeiro imóvel real for cadastrado** no painel administrativo.
 
+A interface conta com sistema de animações cinematográficas (revelações editoriais em scroll, paralaxe de profundidade, barra de progresso dourada e micro-interações táteis com suporte a `prefers-reduced-motion`).
+
 ## Canais Oficiais
 
-- **WhatsApp / Telefone:** (85) 9669-9347
-- **Link direto WhatsApp:** [wa.me/message/ZZYFX5FQBRDZM1](https://wa.me/message/ZZYFX5FQBRDZM1)
-- **Instagram:** [@danmorei.13](https://www.instagram.com/danmorei.13?gwpx=ZWdva3dzdHppcjg0)
-- **Associações:** CEO @escudodigit · @moreira_freitas.imoveis
-- **Atendimento:** Aberta 24 horas · Responde rapidamente
-- **Cidade:** Fortaleza - CE
+- **WhatsApp / Telefone:** (99) 98200-0708
+- **Link direto:** [bit.ly/Lucassarmentocorretor](https://bit.ly/Lucassarmentocorretor)
+- **Instagram:** [@lucassarmento_corretor](https://www.instagram.com/lucassarmento_corretor?knvt=MWZ6bTFjdW55Y24xeA==)
+- **CRECI:** CRECI-MA 8.354
+- **Cidade:** Imperatriz - MA

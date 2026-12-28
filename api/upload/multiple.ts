@@ -1,7 +1,5 @@
 import { put } from '@vercel/blob';
 
-const FALLBACK_BLOB_TOKEN = 'vercel_blob_rw_SgNAy9Ymf4TxrU5m_TXI7k0fHzE00wAz7xjK6fPvBZRQtG9';
-
 export const config = {
   api: {
     bodyParser: false,
@@ -21,8 +19,14 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  if (!token) {
+    return res.status(503).json({
+      error: 'Vercel Blob não configurado. Defina BLOB_READ_WRITE_TOKEN nas variáveis de ambiente do servidor.',
+    });
+  }
+
   try {
-    const token = process.env.BLOB_READ_WRITE_TOKEN || FALLBACK_BLOB_TOKEN;
     const host = req.headers?.host || 'localhost';
     const protocol = req.headers?.['x-forwarded-proto'] || 'https';
     const fullUrl = `${protocol}://${host}${req.url || '/api/upload/multiple'}`;
@@ -56,7 +60,7 @@ export default async function handler(req: any, res: any) {
       const isVideo = file.type?.startsWith('video/');
       const isImage = file.type?.startsWith('image/');
       const folder = isVideo ? 'videos' : isImage ? 'fotos' : 'anexos';
-      const filename = `dan-araujo/${folder}/${Date.now()}-${cleanName}`;
+      const filename = `lucas-sarmento/${folder}/${Date.now()}-${cleanName}`;
 
       const arrayBuffer = await file.arrayBuffer();
       const blob = await put(filename, Buffer.from(arrayBuffer), {
@@ -72,6 +76,8 @@ export default async function handler(req: any, res: any) {
       success: true,
       urls: uploadedUrls,
       count: uploadedUrls.length,
+      storeId: process.env.BLOB_STORE_ID || undefined,
+      provider: 'vercel-blob',
     });
   } catch (error: any) {
     console.error('Vercel serverless /api/upload/multiple error:', error);

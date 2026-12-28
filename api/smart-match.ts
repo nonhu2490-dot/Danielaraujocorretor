@@ -15,7 +15,7 @@ export default async function handler(req: any, res: any) {
 
     if (!process.env.GEMINI_API_KEY) {
       return res.status(200).json({
-        personalizedSummary: 'Selecionamos os imóveis de alto padrão em Fortaleza mais compatíveis com o seu perfil.',
+        personalizedSummary: 'Selecionamos os imóveis em Imperatriz - MA mais compatíveis com o seu perfil.',
         scoredPropertyIds: [],
       });
     }
@@ -34,7 +34,7 @@ export default async function handler(req: any, res: any) {
       features: p.features?.slice(0, 6),
     }));
 
-    const prompt = `Você é um consultor da equipe de Dan Araújo (@danmorei.13, CRECI-CE 28075), Especialista Avaliador e Corretor de Imóveis de Alto Padrão em Fortaleza - CE (Meireles, Beira-Mar, Aldeota, Luciano Cavalcante, Cocó e Eusébio).
+    const prompt = `Você é um consultor da equipe de Lucas Sarmento (@lucassarmento_corretor, CRECI-MA 8.354), Corretor de Imóveis em Imperatriz - MA (EcoPark 3, Três Poderes, Parque das Mansões e Jardim Tropical).
 O cliente procura um imóvel com base nas seguintes informações:
 - Busca em Linguagem Natural: "${query || 'Não informada'}"
 - Porte / Pessoas: "${profile?.peopleCount || 'Não informado'}"
@@ -61,7 +61,7 @@ Retorne ESTRITAMENTE um objeto JSON válido com:
   } catch (err: any) {
     console.warn('Smart match serverless fallback:', err?.message || err);
     return res.status(200).json({
-      personalizedSummary: 'Selecionamos as opções em Fortaleza mais aderentes ao seu perfil.',
+      personalizedSummary: 'Selecionamos as opções em Imperatriz - MA mais aderentes ao seu perfil.',
       scoredPropertyIds: [],
     });
   }

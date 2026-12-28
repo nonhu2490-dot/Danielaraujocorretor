@@ -11,10 +11,10 @@ interface WhatsAppButtonProps {
 export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({ customMessage, propertyCode }) => {
   const { settings } = useSettings();
 
-  const cleanNumber = (settings.whatsapp || '558596699347').replace(/\D/g, '');
+  const cleanNumber = (settings.whatsapp || '5599982000708').replace(/\D/g, '');
   const defaultText = propertyCode
-    ? `Olá, Dan Araújo! Gostaria de informações sobre o imóvel ${propertyCode} anunciado no seu site.`
-    : 'Olá, Dan Araújo! Gostaria de atendimento sobre imóveis exclusivos em Fortaleza - CE.';
+    ? `Olá, Lucas Sarmento! Gostaria de informações sobre o imóvel ${propertyCode} anunciado no seu site.`
+    : 'Olá, Lucas Sarmento! Gostaria de atendimento sobre imóveis em Imperatriz - MA.';
 
   const messageText = customMessage || defaultText;
   const whatsappUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(messageText)}`;
@@ -29,7 +29,7 @@ export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({ customMessage, p
   return (
     <aside aria-label="Atendimento Rápido" className="fixed bottom-6 right-6 z-40 flex items-center group">
       <div className="hidden sm:block mr-3 px-3 py-1.5 rounded-md bg-[#0B1220] text-[#D4AF37] border border-[#1E293B] text-xs font-medium shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
-        WhatsApp Dan Araújo
+        WhatsApp Lucas Sarmento
       </div>
       <a
         href={whatsappUrl}

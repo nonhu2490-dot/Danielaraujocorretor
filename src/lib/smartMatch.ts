@@ -1,9 +1,8 @@
 import { Property, ClientProfile, SmartMatchResult } from '../types';
 
 /**
- * Intelligent Client-Centric Matching Engine — Dan Araújo | Consultor Imobiliário
- * Tailored for Fortaleza - CE high-end real estate: Meireles, Beira-Mar, Aldeota,
- * Luciano Cavalcante, Cocó, and Eusébio.
+ * Intelligent Client-Centric Matching Engine — Lucas Sarmento | Corretor de Imóveis
+ * Tailored for Imperatriz - MA: EcoPark 3, Três Poderes, Parque das Mansões, Jardim Tropical.
  */
 export function calculateSmartMatches(
   properties: Property[],
@@ -23,39 +22,40 @@ export function calculateSmartMatches(
   const query = (profile.freeTextQuery || '').toLowerCase().trim();
   const normalizedQuery = query.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-  const wantsSeaView =
-    normalizedQuery.includes('vista mar') ||
-    normalizedQuery.includes('beira') ||
-    normalizedQuery.includes('meireles') ||
-    normalizedQuery.includes('praia') ||
-    normalizedQuery.includes('orla');
-
-  const wantsLaunch =
-    normalizedQuery.includes('lancamento') ||
-    normalizedQuery.includes('breve') ||
-    normalizedQuery.includes('tonino') ||
-    normalizedQuery.includes('studio') ||
-    profile.negotiationType === 'lancamento';
-
-  const wantsHouse =
-    normalizedQuery.includes('casa') ||
+  const wantsCondo =
+    normalizedQuery.includes('ecopark') ||
     normalizedQuery.includes('condominio') ||
-    normalizedQuery.includes('eusebio') ||
-    normalizedQuery.includes('jardim') ||
-    normalizedQuery.includes('familia');
+    normalizedQuery.includes('seguranca') ||
+    normalizedQuery.includes('fechado');
 
-  const wantsFinancing =
-    normalizedQuery.includes('financiamento') ||
-    normalizedQuery.includes('banco') ||
-    normalizedQuery.includes('credito') ||
-    normalizedQuery.includes('aprovacao');
+  const wantsFurnished =
+    normalizedQuery.includes('mobiliado') ||
+    normalizedQuery.includes('porteira') ||
+    normalizedQuery.includes('exclusive') ||
+    normalizedQuery.includes('tres poderes') ||
+    normalizedQuery.includes('apartamento');
+
+  const wantsLargeHouse =
+    normalizedQuery.includes('parque') ||
+    normalizedQuery.includes('mansoes') ||
+    normalizedQuery.includes('grande') ||
+    normalizedQuery.includes('carro') ||
+    normalizedQuery.includes('lote') ||
+    normalizedQuery.includes('permuta');
+
+  const wantsRent =
+    normalizedQuery.includes('alug') ||
+    normalizedQuery.includes('locac') ||
+    normalizedQuery.includes('river') ||
+    profile.negotiationType === 'aluguel';
 
   const isFamily =
     profile.lifeStage === 'familia' ||
     profile.peopleCount === 'familia' ||
     profile.peopleCount === '5+' ||
+    normalizedQuery.includes('filho') ||
     normalizedQuery.includes('suite') ||
-    normalizedQuery.includes('suites');
+    normalizedQuery.includes('quarto');
 
   const isCoupleOrSolo =
     profile.peopleCount === '1-2' ||
@@ -85,38 +85,38 @@ export function calculateSmartMatches(
       }
     }
 
-    if (wantsSeaView && (normalizedSearchable.includes('vista mar') || normalizedSearchable.includes('meireles') || normalizedSearchable.includes('beira-mar'))) {
+    if (wantsCondo && (normalizedSearchable.includes('ecopark') || normalizedSearchable.includes('condominio') || normalizedSearchable.includes('seguranca'))) {
       score += 22;
-      highlights.push('Localização privilegiada próxima à Beira-Mar');
-      reasons.push('vista mar e alta valorização em Fortaleza');
+      highlights.push('Condomínio fechado com segurança 24h');
+      reasons.push('segurança e conforto em condomínio fechado');
     }
 
-    if (wantsLaunch && (p.negotiationType === 'lancamento' || normalizedSearchable.includes('lancamento'))) {
+    if (wantsFurnished && (normalizedSearchable.includes('mobiliado') || normalizedSearchable.includes('porteira') || normalizedSearchable.includes('tres poderes'))) {
       score += 22;
-      highlights.push('Condições especiais de lançamento');
-      reasons.push('oportunidade de pré-lançamento exclusivo');
+      highlights.push('Apartamento mobiliado porteira fechada');
+      reasons.push('praticidade para entrar e morar no Três Poderes');
     }
 
-    if (wantsHouse && p.propertyType === 'casa') {
+    if (wantsLargeHouse && (normalizedSearchable.includes('parque das mansoes') || normalizedSearchable.includes('carro') || normalizedSearchable.includes('lote'))) {
+      score += 22;
+      highlights.push('Aceita carro e lote na negociação');
+      reasons.push('amplo espaço e facilidade na negociação');
+    }
+
+    if (wantsRent && p.negotiationType === 'aluguel') {
       score += 20;
-      highlights.push(`Casa de alto padrão em ${p.neighborhood}`);
-      reasons.push('conforto e espaço para a família');
+      highlights.push('Disponível para locação imediata');
     }
 
-    if (wantsFinancing && normalizedSearchable.includes('financi')) {
-      score += 14;
-      highlights.push('Aprovação de financiamento bancário');
-    }
-
-    if (isFamily && (p.bedrooms >= 3 || p.suites >= 2 || p.area >= 120)) {
+    if (isFamily && (p.bedrooms >= 3 || p.suites >= 2 || p.area >= 180)) {
       score += 16;
-      highlights.push(`Planta ampla com ${p.bedrooms} dormitórios (${p.suites} suítes)`);
-      reasons.push('espaço ideal para sua família');
+      highlights.push(`Espaço ideal: ${p.bedrooms} quartos (${p.suites} suítes)`);
+      reasons.push('amplitude ideal para toda a família');
     }
 
-    if (isCoupleOrSolo && p.area <= 125) {
+    if (isCoupleOrSolo && p.propertyType === 'apartamento') {
       score += 15;
-      highlights.push('Planta prática e bem localizada em Fortaleza');
+      highlights.push('Planta prática em excelente localização');
     }
 
     if (profile.maxBudget && profile.maxBudget > 0) {
@@ -143,12 +143,12 @@ export function calculateSmartMatches(
     let matchReason = '';
     if (reasons.length > 0) {
       matchReason = reasons.slice(0, 2).join(' e ') + '.';
-    } else if (p.neighborhood.toLowerCase().includes('meireles')) {
-      matchReason = 'Apartamento vista mar no Meireles com alto potencial de valorização.';
-    } else if (p.neighborhood.toLowerCase().includes('beira')) {
-      matchReason = 'Breve lançamento exclusivo na Beira-Mar de Fortaleza (4 suítes).';
+    } else if (p.neighborhood.toLowerCase().includes('ecopark')) {
+      matchReason = 'Casa espaçosa no Condomínio EcoPark 3 com segurança 24h.';
+    } else if (p.neighborhood.toLowerCase().includes('poderes')) {
+      matchReason = 'Apartamento mobiliado porteira fechada no bairro Três Poderes.';
     } else {
-      matchReason = `Imóvel selecionado em ${p.neighborhood}, ${p.city}, com atendimento de Dan Araújo (CRECI-CE 28075).`;
+      matchReason = `Imóvel selecionado em ${p.neighborhood}, ${p.city}, com atendimento de Lucas Sarmento (CRECI-MA 8.354).`;
     }
 
     let badgeLabel = 'Compatível';
@@ -167,13 +167,13 @@ export function calculateSmartMatches(
 
   scoredList.sort((a, b) => b.score - a.score);
 
-  let summary = 'Imóveis de alto padrão selecionados por Dan Araújo em Fortaleza.';
-  if (wantsSeaView) {
-    summary = 'Priorizamos imóveis exclusivos no Meireles e Beira-Mar com vista mar.';
-  } else if (wantsLaunch) {
-    summary = 'Destacamos os melhores breves lançamentos e oportunidades em Fortaleza.';
-  } else if (wantsHouse) {
-    summary = 'Selecionamos casas amplas e exclusivas em Fortaleza e Eusébio.';
+  let summary = 'Imóveis selecionados por Lucas Sarmento em Imperatriz - MA.';
+  if (wantsCondo) {
+    summary = 'Priorizamos casas em condomínio fechado com segurança 24h no EcoPark 3.';
+  } else if (wantsFurnished) {
+    summary = 'Destacamos apartamentos mobiliados e práticos no bairro Três Poderes.';
+  } else if (wantsLargeHouse) {
+    summary = 'Selecionamos casas amplas no Parque das Mansões com facilidade de permuta.';
   } else if (query) {
     summary = `Resultados ordenados por afinidade para "${profile.freeTextQuery}".`;
   }

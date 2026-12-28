@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { useSettings } from '../contexts/SettingsContext';
 import { LeadInterest } from '../types';
 import { formatPriceBRL } from '../lib/format';
-import { DAN_ASSETS } from '../lib/seedData';
+import { LUCAS_ASSETS } from '../lib/seedData';
 import { MapPin, MessageCircle, Film, Play, X, FileText, CheckCircle2 } from 'lucide-react';
+import { CinematicReveal, EditorialTextReveal, ArchitecturalAperture } from '../components/motion/CinematicMotion';
 
 interface DevelopmentsPageProps {
   navigate: (route: string) => void;
@@ -16,7 +17,7 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onOpenLeadMo
   const [activeVideoUrl, setActiveVideoUrl] = useState<string | null>(null);
   const [activeImgIndex, setActiveImgIndex] = useState<Record<string, number>>({});
 
-  const cleanWhatsapp = (settings.whatsapp || '558596699347').replace(/\D/g, '');
+  const cleanWhatsapp = (settings.whatsapp || '5599982000708').replace(/\D/g, '');
 
   const filteredDevelopments = developments.filter((dev) => {
     if (!dev.published) return false;
@@ -25,7 +26,7 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onOpenLeadMo
   });
 
   return (
-    <div className="min-h-screen bg-[#F8F9FB] text-[#0F172A]">
+    <div className="min-h-screen bg-[#F8F9FB] text-[#0F172A] overflow-x-clip">
       {activeVideoUrl && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070D19]/85 backdrop-blur-sm">
           <div className="relative w-full max-w-4xl bg-black rounded-xl overflow-hidden border border-[#1E293B] shadow-2xl">
@@ -42,7 +43,7 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onOpenLeadMo
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="p-4 bg-black flex items-center justify-center min-h-[340px]">
+            <div className="p-3 sm:p-4 bg-black flex items-center justify-center min-h-[220px] sm:min-h-[340px]">
               {activeVideoUrl.match(/\.(mp4|webm|mov|ogg)($|\?)/i) ||
               activeVideoUrl.startsWith('data:video') ||
               activeVideoUrl.includes('blob.vercel-storage.com') ? (
@@ -52,7 +53,7 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onOpenLeadMo
                   src={activeVideoUrl.replace('watch?v=', 'embed/')}
                   title="Tour Vídeo"
                   allowFullScreen
-                  className="w-full h-[440px] rounded"
+                  className="w-full aspect-video sm:h-[440px] rounded"
                 />
               )}
             </div>
@@ -60,16 +61,23 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onOpenLeadMo
         </div>
       )}
 
-      <section className="bg-[#0B1220] text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-[#1E293B]">
-        <div className="max-w-4xl mx-auto text-center space-y-4">
+      <section className="relative film-grain bg-[#060B15] bg-architectural-grid text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-[#1E293B] overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[260px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(201,162,39,0.16),transparent_68%)]"
+        />
+        <div className="max-w-4xl mx-auto text-center space-y-4 relative z-10">
           <span className="text-[#D4AF37] text-xs uppercase tracking-[0.2em] font-semibold block">
-            Dan Araújo · Fortaleza - CE
+            Lucas Sarmento · Imperatriz - MA
           </span>
-          <h1 className="font-editorial text-3xl sm:text-5xl font-bold text-white tracking-tight">
-            Empreendimentos &amp; Lançamentos
-          </h1>
+          <EditorialTextReveal
+            as="h1"
+            immediate
+            text="Empreendimentos & Condomínios"
+            className="font-editorial text-3xl sm:text-5xl font-bold text-white tracking-tight"
+          />
           <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
-            Breve lançamentos frente mar e empreendimentos de alto padrão em Fortaleza - CE com atendimento direto de Dan Araújo ({settings.creci || 'CRECI-CE 28075'}).
+            Condomínios fechados e edifícios selecionados em Imperatriz - MA com atendimento direto de Lucas Sarmento ({settings.creci || 'CRECI-MA 8.354'}).
           </p>
 
           <div className="flex items-center justify-center gap-2 pt-3 flex-wrap">
@@ -98,26 +106,26 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onOpenLeadMo
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
         {filteredDevelopments.map((dev) => {
           const currentImgIdx = activeImgIndex[dev.id] || 0;
-          const currentImg = dev.images?.[currentImgIdx] || dev.images?.[0] || DAN_ASSETS.beiramarTower;
+          const currentImg = dev.images?.[currentImgIdx] || dev.images?.[0] || LUCAS_ASSETS.housePergola;
           const hasVideo = Boolean(dev.videoUrl || (dev.videos && dev.videos.length > 0));
           const devWhatsappUrl = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(
-            `Olá, Dan Araújo! Gostaria de receber a apresentação do empreendimento "${dev.name}".`
+            `Olá, Lucas Sarmento! Gostaria de receber a apresentação do empreendimento "${dev.name}".`
           )}`;
 
           return (
-            <div
+            <CinematicReveal
               key={dev.id}
-              className="bg-white rounded-xl border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-sm"
+              className="bg-white rounded-xl border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-sm hover:shadow-xl transition-shadow duration-300"
             >
               <div className="lg:col-span-5 flex flex-col bg-[#0B1220]">
-                <div className="relative min-h-[280px] lg:h-[360px] overflow-hidden flex-1">
+                <ArchitecturalAperture className="relative min-h-[280px] lg:h-[360px] flex-1">
                   <img
                     src={currentImg}
                     alt={dev.name}
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#070D19]/70 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#060B15]/75 via-transparent to-transparent pointer-events-none" />
                   <span className="absolute bottom-3 left-4 text-xs text-white font-medium">
                     {dev.status === 'lancamento' ? 'Lançamento' : dev.status === 'em_obras' ? 'Em obras' : 'Pronto'}
                     {dev.images && dev.images.length > 1 ? ` · ${currentImgIdx + 1}/${dev.images.length}` : ''}
@@ -133,7 +141,7 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onOpenLeadMo
                       <span>Vídeo</span>
                     </button>
                   )}
-                </div>
+                </ArchitecturalAperture>
 
                 {dev.images && dev.images.length > 1 && (
                   <div className="p-2.5 bg-[#070D19] flex items-center gap-2 overflow-x-auto no-scrollbar">
@@ -219,7 +227,7 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onOpenLeadMo
                       href={devWhatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-[#C9A227] hover:bg-[#D4AF37] text-[#0B1220] text-xs font-bold uppercase tracking-wider transition-colors"
+                      className="btn-gold-shimmer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-gradient-to-r from-[#C9A227] via-[#DFC05B] to-[#C9A227] text-[#0B1220] text-xs font-bold uppercase tracking-wider transition-all"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>WhatsApp</span>
@@ -233,7 +241,7 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onOpenLeadMo
                   </div>
                 </div>
               </div>
-            </div>
+            </CinematicReveal>
           );
         })}
       </div>

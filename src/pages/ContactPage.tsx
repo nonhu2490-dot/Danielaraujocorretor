@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { useSettings } from '../contexts/SettingsContext';
-import { MapPin, MessageCircle, Clock, Instagram, Send, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { MapPin, MessageCircle, Instagram, Send, CheckCircle2, ShieldCheck, ExternalLink } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { trackEvent } from '../lib/analytics';
-import { DAN_INSTAGRAM_URL, DAN_WHATSAPP_SHORTLINK } from '../lib/seedData';
+import { LUCAS_INSTAGRAM_URL, LUCAS_BIO_LINK } from '../lib/seedData';
+import { CinematicReveal, EditorialTextReveal } from '../components/motion/CinematicMotion';
 
 export const ContactPage: React.FC = () => {
   const { settings, submitLead } = useSettings();
@@ -14,11 +15,11 @@ export const ContactPage: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const cleanWhatsapp = (settings.whatsapp || '558596699347').replace(/\D/g, '');
+  const cleanWhatsapp = (settings.whatsapp || '5599982000708').replace(/\D/g, '');
   const directWhatsappUrl = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(
-    'Olá, Dan Araújo! Entrei em contato pela página Fale Conosco do seu site.'
+    'Olá, Lucas Sarmento! Entrei em contato pela página Fale Conosco do seu site.'
   )}`;
-  const instagramUrl = settings.instagramUrl || DAN_INSTAGRAM_URL;
+  const instagramUrl = settings.instagramUrl || LUCAS_INSTAGRAM_URL;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,7 +37,7 @@ export const ContactPage: React.FC = () => {
         pageUrl: window.location.href,
       });
 
-      trackEvent('lead_submit', { targetTitle: 'Formulário Contato Dan Araújo' });
+      trackEvent('lead_submit', { targetTitle: 'Formulário Contato Lucas Sarmento' });
 
       confetti({
         particleCount: 60,
@@ -54,24 +55,31 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FB] text-[#0F172A]">
-      <section className="bg-[#0B1220] text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-[#1E293B]">
-        <div className="max-w-3xl mx-auto text-center space-y-3">
+    <div className="min-h-screen bg-[#F7F8FA] text-[#0B1220] overflow-x-clip">
+      <section className="relative film-grain bg-[#060B15] bg-architectural-grid text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-[#1E293B] overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[260px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(201,162,39,0.16),transparent_68%)]"
+        />
+        <div className="max-w-3xl mx-auto text-center space-y-3 relative z-10">
           <span className="text-[#D4AF37] text-xs uppercase tracking-[0.2em] font-semibold block">
-            Dan Araújo · {settings.creci || 'CRECI-CE 28075'}
+            Lucas Sarmento · {settings.creci || 'CRECI-MA 8.354'}
           </span>
-          <h1 className="font-editorial text-3xl sm:text-5xl font-bold text-white tracking-tight">
-            Entre em Contato
-          </h1>
+          <EditorialTextReveal
+            as="h1"
+            immediate
+            text="Entre em Contato"
+            className="font-editorial text-3xl sm:text-5xl font-bold text-white tracking-tight"
+          />
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Imóveis exclusivos de alto padrão, avaliação e aprovação de financiamento bancário em Fortaleza - CE.
+            Aluguel • Venda • Compra • Administração em Imperatriz - MA. Fala com o seu &quot;Corretor&quot;.
           </p>
         </div>
       </section>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-5 space-y-4">
+          <CinematicReveal x={-16} y={0} className="lg:col-span-5 space-y-4">
             <div className="p-6 sm:p-8 rounded-xl bg-white border border-slate-200 space-y-4 shadow-sm">
               <h3 className="font-editorial text-xl font-bold text-[#0B1220]">
                 Canais Oficiais
@@ -87,20 +95,20 @@ export const ContactPage: React.FC = () => {
                   <MessageCircle className="w-5 h-5 text-[#D4AF37] shrink-0" />
                   <div className="tabular-nums">
                     <div className="text-[11px] text-[#D4AF37] uppercase tracking-wider font-semibold">WhatsApp Direto</div>
-                    <div className="text-sm font-semibold">(85) 9669-9347</div>
+                    <div className="text-sm font-semibold">(99) 98200-0708</div>
                   </div>
                 </a>
 
                 <a
-                  href={DAN_WHATSAPP_SHORTLINK}
+                  href={LUCAS_BIO_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 p-3.5 rounded-lg bg-[#F8F9FB] border border-slate-200 hover:border-[#C9A227] transition-colors"
                 >
-                  <ShieldCheck className="w-5 h-5 text-[#C9A227] shrink-0" />
+                  <ExternalLink className="w-5 h-5 text-[#C9A227] shrink-0" />
                   <div className="min-w-0">
-                    <div className="text-[11px] text-slate-500 uppercase tracking-wider">Link Rápido WhatsApp</div>
-                    <div className="text-xs font-medium text-[#0B1220] truncate">wa.me/message/ZZYFX5FQBRDZM1</div>
+                    <div className="text-[11px] text-slate-500 uppercase tracking-wider">Link Rápido</div>
+                    <div className="text-xs font-medium text-[#0B1220] truncate">bit.ly/Lucassarmentocorretor</div>
                   </div>
                 </a>
 
@@ -109,16 +117,8 @@ export const ContactPage: React.FC = () => {
                   <div>
                     <div className="text-[11px] text-slate-500 uppercase tracking-wider">Região de Atuação</div>
                     <div className="text-xs font-medium text-[#0B1220] leading-relaxed">
-                      Fortaleza - CE (Meireles, Beira-Mar, Aldeota, Luciano Cavalcante, Eusébio, Cocó e Parquelândia)
+                      Imperatriz - MA (EcoPark 3, Três Poderes, Parque das Mansões e Jardim Tropical)
                     </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 p-3.5 rounded-lg bg-[#F8F9FB] border border-slate-200">
-                  <Clock className="w-5 h-5 text-[#C9A227] shrink-0" />
-                  <div>
-                    <div className="text-[11px] text-slate-500 uppercase tracking-wider">Atendimento</div>
-                    <div className="text-xs font-medium text-[#0B1220]">Aberta 24 horas · Responde rapidamente</div>
                   </div>
                 </div>
 
@@ -126,7 +126,7 @@ export const ContactPage: React.FC = () => {
                   <ShieldCheck className="w-5 h-5 text-[#C9A227] shrink-0" />
                   <div>
                     <div className="text-[11px] text-slate-500 uppercase tracking-wider">Registro Profissional</div>
-                    <div className="text-xs font-medium text-[#0B1220]">Dan Araújo · {settings.creci || 'CRECI-CE 28075'}</div>
+                    <div className="text-xs font-medium text-[#0B1220]">Lucas Sarmento · {settings.creci || 'CRECI-MA 8.354'}</div>
                   </div>
                 </div>
               </div>
@@ -141,17 +141,17 @@ export const ContactPage: React.FC = () => {
                 className="text-[#0B1220] hover:text-[#9A7A12] font-semibold flex items-center gap-1.5"
               >
                 <Instagram className="w-4 h-4 text-[#C9A227]" />
-                <span>@danmorei.13</span>
+                <span>@lucassarmento_corretor</span>
               </a>
             </div>
-          </div>
+          </CinematicReveal>
 
-          <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-8 shadow-sm">
+          <CinematicReveal delay={0.08} className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 sm:p-8 shadow-sm">
             <h3 className="font-editorial text-2xl font-bold text-[#0B1220] mb-2">
               Envie sua Mensagem
             </h3>
             <p className="text-xs text-slate-600 mb-6">
-              Conte o imóvel desejado, bairro em Fortaleza ou solicite avaliação e aprovação do seu financiamento bancário.
+              Conte o imóvel desejado, bairro em Imperatriz ou se busca aluguel, venda, compra ou administração.
             </p>
 
             {!isSuccess ? (
@@ -166,7 +166,7 @@ export const ContactPage: React.FC = () => {
                     placeholder="Seu nome completo"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-lg bg-[#F8F9FB] border border-slate-300 text-sm text-[#0F172A] outline-none focus:border-[#0B1220]"
+                    className="w-full px-4 py-2.5 rounded-lg bg-[#F8F9FB] border border-slate-300 text-base sm:text-sm text-[#0F172A] outline-none focus:border-[#0B1220]"
                   />
                 </div>
 
@@ -178,10 +178,10 @@ export const ContactPage: React.FC = () => {
                     <input
                       type="tel"
                       required
-                      placeholder="(85) 99000-0000"
+                      placeholder="(99) 99000-0000"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-lg bg-[#F8F9FB] border border-slate-300 text-sm text-[#0F172A] outline-none focus:border-[#0B1220]"
+                      className="w-full px-4 py-2.5 rounded-lg bg-[#F8F9FB] border border-slate-300 text-base sm:text-sm text-[#0F172A] outline-none focus:border-[#0B1220]"
                     />
                   </div>
 
@@ -194,7 +194,7 @@ export const ContactPage: React.FC = () => {
                       placeholder="voce@email.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-lg bg-[#F8F9FB] border border-slate-300 text-sm text-[#0F172A] outline-none focus:border-[#0B1220]"
+                      className="w-full px-4 py-2.5 rounded-lg bg-[#F8F9FB] border border-slate-300 text-base sm:text-sm text-[#0F172A] outline-none focus:border-[#0B1220]"
                     />
                   </div>
                 </div>
@@ -205,17 +205,17 @@ export const ContactPage: React.FC = () => {
                   </label>
                   <textarea
                     rows={5}
-                    placeholder="Ex: Procuro apartamento vista mar no Meireles ou lançamento na Beira-Mar..."
+                    placeholder="Ex: Procuro casa no EcoPark 3 ou apartamento mobiliado no Três Poderes..."
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-lg bg-[#F8F9FB] border border-slate-300 text-sm text-[#0F172A] outline-none focus:border-[#0B1220] resize-none"
+                    className="w-full px-4 py-2.5 rounded-lg bg-[#F8F9FB] border border-slate-300 text-base sm:text-sm text-[#0F172A] outline-none focus:border-[#0B1220] resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full flex items-center justify-center gap-2 bg-[#C9A227] hover:bg-[#D4AF37] text-[#0B1220] font-bold py-3.5 rounded-md text-xs uppercase tracking-wider transition-colors disabled:opacity-50"
+                  className="btn-gold-shimmer w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#C9A227] via-[#DFC05B] to-[#C9A227] text-[#0B1220] font-bold py-3.5 rounded-md text-xs uppercase tracking-wider transition-all hover:shadow-[0_8px_24px_-6px_rgba(201,162,39,0.5)] disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" />
                   <span>{isSubmitting ? 'Enviando...' : 'Enviar Mensagem'}</span>
@@ -228,7 +228,7 @@ export const ContactPage: React.FC = () => {
                   Mensagem Enviada
                 </h4>
                 <p className="text-sm text-slate-600 max-w-md mx-auto">
-                  Obrigado pelo contato. Dan Araújo ({settings.creci || 'CRECI-CE 28075'}) retornará rapidamente pelo WhatsApp informado.
+                  Obrigado pelo contato. Lucas Sarmento ({settings.creci || 'CRECI-MA 8.354'}) retornará rapidamente pelo WhatsApp informado.
                 </p>
                 <button
                   onClick={() => setIsSuccess(false)}
@@ -238,7 +238,7 @@ export const ContactPage: React.FC = () => {
                 </button>
               </div>
             )}
-          </div>
+          </CinematicReveal>
         </div>
       </div>
     </div>

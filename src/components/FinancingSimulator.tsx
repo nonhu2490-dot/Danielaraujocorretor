@@ -42,8 +42,8 @@ export const FinancingSimulator: React.FC<FinancingSimulatorProps> = ({
       maximumFractionDigits: 0,
     }).format(val);
 
-  const cleanWhatsapp = (settings.whatsapp || '558596699347').replace(/\D/g, '');
-  const directWhatsappSimText = `Olá, Dan Araújo! Gostaria de aprovar meu financiamento para um imóvel no valor de ${formatBRL(price)} em Fortaleza - CE.`;
+  const cleanWhatsapp = (settings.whatsapp || '5599982000708').replace(/\D/g, '');
+  const directWhatsappSimText = `Olá, Lucas Sarmento! Gostaria de simular o financiamento para um imóvel no valor de ${formatBRL(price)} em Imperatriz - MA.`;
   const whatsappUrl = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(directWhatsappSimText)}`;
 
   const officialBanks = [
@@ -81,7 +81,7 @@ export const FinancingSimulator: React.FC<FinancingSimulatorProps> = ({
 
   return (
     <div className="space-y-12">
-      <div className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 lg:p-10 shadow-sm">
+      <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-8 lg:p-10 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-8 border-b border-slate-200 gap-4">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-lg bg-[#0B1220] text-[#D4AF37] flex items-center justify-center shrink-0">
@@ -231,7 +231,7 @@ export const FinancingSimulator: React.FC<FinancingSimulatorProps> = ({
               rel="noopener noreferrer"
               className="w-full flex items-center justify-center gap-2 bg-[#C9A227] hover:bg-[#D4AF37] text-[#0B1220] font-bold py-3 rounded-md text-xs uppercase tracking-wider transition-colors"
             >
-              <span>Aprovar com Dan Araújo</span>
+              <span>Aprovar com Lucas Sarmento</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>

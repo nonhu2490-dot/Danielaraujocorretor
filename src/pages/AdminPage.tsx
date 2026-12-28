@@ -40,7 +40,7 @@ import {
   FileText
 } from 'lucide-react';
 import { uploadImage, uploadMultipleImages, uploadVideoToBlob, uploadDocumentToBlob } from '../lib/storage';
-import { DAN_ASSETS, DAN_LOGO_URL } from '../lib/seedData';
+import { LUCAS_ASSETS, LUCAS_LOGO_URL } from '../lib/seedData';
 
 interface AdminPageProps {
   navigate: (route: string) => void;
@@ -89,8 +89,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
     negotiationType: 'venda',
     propertyType: 'casa',
     neighborhood: '',
-    city: 'Fortaleza',
-    state: 'CE',
+    city: 'Imperatriz',
+    state: 'MA',
     area: 250,
     bedrooms: 3,
     suites: 3,
@@ -153,7 +153,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
     targetType: 'property',
     targetId: properties[0]?.id || '',
     bannerImage: properties[0]?.mainImage || '',
-    highlights: ['Condições exclusivas de lançamento', 'Atendimento direto com Dan Araújo'],
+    highlights: ['Aluguel, venda e compra em Imperatriz - MA', 'Atendimento direto com Lucas Sarmento'],
     published: true,
   });
 
@@ -274,9 +274,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
     minPrice: 2500000,
     maxPrice: 0,
     typologies: 'Apartamentos e Coberturas de 180m² a 450m²',
-    city: 'Fortaleza',
-    state: 'CE',
-    neighborhood: 'Beira-Mar',
+    city: 'Imperatriz',
+    state: 'MA',
+    neighborhood: 'EcoPark 3',
     description: '',
     deliveryDate: 'Dezembro de 2027',
     images: [],
@@ -304,9 +304,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
       minPrice: 2500000,
       maxPrice: 0,
       typologies: 'Apartamentos e Coberturas de 180m² a 450m²',
-      city: 'Fortaleza',
-      state: 'CE',
-      neighborhood: 'Beira-Mar',
+      city: 'Imperatriz',
+      state: 'MA',
+      neighborhood: 'EcoPark 3',
       description: '',
       deliveryDate: 'Dezembro de 2027',
       images: [],
@@ -330,7 +330,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
     setManualDevVideoUrl('');
     setDevForm({
       ...dev,
-      state: dev.state || 'CE',
+      state: dev.state || 'MA',
       maxPrice: dev.maxPrice || 0,
       featured: dev.featured ?? true,
       images: dev.images ? [...dev.images] : [],
@@ -544,14 +544,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
         minPrice: parsedMinPrice > 0 ? parsedMinPrice : 0,
         maxPrice: parsedMaxPrice > 0 ? parsedMaxPrice : 0,
         typologies: devForm.typologies?.trim() || 'Unidades de alto padrão',
-        city: devForm.city?.trim() || 'Fortaleza',
-        state: devForm.state?.trim().toUpperCase() || 'CE',
-        neighborhood: devForm.neighborhood?.trim() || 'Beira-Mar',
+        city: devForm.city?.trim() || 'Imperatriz',
+        state: devForm.state?.trim().toUpperCase() || 'MA',
+        neighborhood: devForm.neighborhood?.trim() || 'EcoPark 3',
         description: devForm.description?.trim() || '',
         deliveryDate: devForm.deliveryDate?.trim() || 'A definir',
         images: devForm.images && devForm.images.length > 0
           ? devForm.images
-          : [DAN_ASSETS.beiramarTower],
+          : [LUCAS_ASSETS.housePergola],
         videoUrl: devForm.videoUrl || (devForm.videos && devForm.videos[0]) || '',
         videos: devForm.videos || (devForm.videoUrl ? [devForm.videoUrl] : []),
         attachments: Array.isArray(devForm.attachments) ? devForm.attachments : [],
@@ -584,15 +584,21 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
         <div className="w-full max-w-md bg-[#0d121f] border border-amber-500/30 rounded-2xl p-8 shadow-2xl">
           <div className="text-center mb-6">
             <img
-              src={settings.logoUrl || DAN_LOGO_URL}
-              alt={settings.commercialName || 'Dan Araújo'}
-              className="h-20 w-auto object-contain mx-auto mb-3 bg-transparent"
+              src={settings.logoUrl || LUCAS_LOGO_URL}
+              alt={settings.commercialName || 'Lucas Sarmento'}
+              onError={(e) => {
+                const target = e.currentTarget;
+                if (target.dataset.fallbackApplied) return;
+                target.dataset.fallbackApplied = '1';
+                target.src = LUCAS_LOGO_URL;
+              }}
+              className="h-24 sm:h-28 w-auto object-contain mx-auto mb-3 bg-transparent"
             />
             <h2 className="font-cinzel text-2xl font-bold text-slate-100">
               Acesso Administrativo
             </h2>
             <p className="text-xs text-slate-400 mt-1">
-              Painel de Gestão Oficial • Dan Araújo (@danmorei.13)
+              Painel de Gestão Oficial • Lucas Sarmento (@lucassarmento_corretor)
             </p>
           </div>
 
@@ -706,7 +712,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `leads_dan_araujo_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute('download', `leads_lucas_sarmento_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -718,16 +724,22 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
       <div className="bg-[#0b101c] border-b border-slate-800 px-4 sm:px-8 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <img
-            src={settings.logoUrl || DAN_LOGO_URL}
-            alt={settings.commercialName || 'Dan Araújo'}
-            className="h-10 w-auto object-contain bg-transparent"
+            src={settings.logoUrl || LUCAS_LOGO_URL}
+            alt={settings.commercialName || 'Lucas Sarmento'}
+            onError={(e) => {
+              const target = e.currentTarget;
+              if (target.dataset.fallbackApplied) return;
+              target.dataset.fallbackApplied = '1';
+              target.src = LUCAS_LOGO_URL;
+            }}
+            className="h-12 sm:h-14 w-auto object-contain bg-transparent shrink-0"
           />
           <div>
             <span className="font-cinzel text-sm sm:text-base font-bold text-white block">
               Painel de Controle Oficial
             </span>
             <span className="text-[10px] text-amber-400 font-mono">
-              @danmorei.13 • Administrador Autenticado
+              @lucassarmento_corretor • Administrador Autenticado
             </span>
           </div>
         </div>
@@ -931,27 +943,27 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
                     setPropForm({
                       title: '',
                       slug: '',
-                      code: 'DA-' + Math.floor(100 + Math.random() * 900),
-                      price: 1090000,
+                      code: 'LS-' + Math.floor(100 + Math.random() * 900),
+                      price: 900000,
                       condoFee: 0,
                       iptu: 0,
                       negotiationType: 'venda',
-                      propertyType: 'apartamento',
-                      neighborhood: 'Meireles',
-                      city: 'Fortaleza',
-                      state: 'CE',
+                      propertyType: 'casa',
+                      neighborhood: 'EcoPark 3',
+                      city: 'Imperatriz',
+                      state: 'MA',
                       address: '',
-                      area: 120,
-                      builtArea: 120,
+                      area: 250,
+                      builtArea: 200,
                       bedrooms: 3,
                       suites: 2,
                       bathrooms: 3,
                       parkingSpots: 2,
-                      description: 'Excelente imóvel exclusivo selecionado por Dan Araújo (CRECI-CE 28075) em Fortaleza - CE.',
-                      features: ['Aprovação de Financiamento Bancário', 'Localização Privilegiada', 'Alto Padrão'],
+                      description: 'Excelente imóvel selecionado por Lucas Sarmento (CRECI-MA 8.354) em Imperatriz - MA.',
+                      features: ['Aluguel, Venda, Compra e Administração', 'Localização Privilegiada', 'Atendimento Direto com Lucas Sarmento'],
                       featured: true,
                       published: true,
-                      mainImage: DAN_ASSETS.meirelesVistamar,
+                      mainImage: LUCAS_ASSETS.housePergola,
                       gallery: [],
                       videoUrl: '',
                       attachments: []
@@ -1057,7 +1069,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
                                   setManualPropImageUrl('');
                                   setPropForm({
                                     ...p,
-                                    state: p.state || 'CE',
+                                    state: p.state || 'MA',
                                     address: p.address || '',
                                     condoFee: p.condoFee || 0,
                                     iptu: p.iptu || 0,
@@ -1161,7 +1173,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
                       <div className="space-y-3">
                         <div className="relative rounded-xl overflow-hidden aspect-video bg-slate-950">
                           <img
-                            src={dev.images[0] || DAN_ASSETS.beiramarTower}
+                            src={dev.images[0] || LUCAS_ASSETS.housePergola}
                             alt={dev.name}
                             className="w-full h-full object-cover"
                           />
@@ -1427,7 +1439,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
                         {leads.map((lead) => {
                           const cleanPhone = lead.phone.replace(/\D/g, '');
                           const directLeadWa = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
-                            `Olá ${lead.name}! Sou Dan Araújo (@danmorei.13, CRECI-CE 28075) e recebi seu contato sobre o imóvel.`
+                            `Olá ${lead.name}! Sou Lucas Sarmento (@lucassarmento_corretor, CRECI-MA 8.354) e recebi seu contato sobre o imóvel.`
                           )}`;
 
                           return (
@@ -1604,7 +1616,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
                 {/* Foto Oficial do Corretor */}
                 <div className="p-4 rounded-xl bg-slate-900/60 border border-amber-500/20">
                   <label className="block text-xs uppercase tracking-wider text-amber-300 font-semibold mb-1">
-                    Foto Oficial do Corretor (Dan Araújo)
+                    Foto Oficial do Corretor (Lucas Sarmento)
                   </label>
                   <div className="flex flex-col sm:flex-row items-center gap-4 mt-2">
                     <div className="flex-1 w-full space-y-2">
@@ -1886,7 +1898,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
                   const cleanMainImage =
                     (propForm.mainImage || '').trim() ||
                     gallerySet[0] ||
-                    DAN_ASSETS.meirelesVistamar;
+                    LUCAS_ASSETS.housePergola;
 
                   const payload: Omit<Property, 'id' | 'createdAt' | 'updatedAt'> = {
                     title: cleanTitle,
@@ -1900,15 +1912,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
                         .replace(/(^-|-$)+/g, '') +
                         '-' +
                         Math.random().toString(36).substring(2, 6),
-                    code: (propForm.code || `DA-${Math.floor(100 + Math.random() * 900)}`).trim(),
+                    code: (propForm.code || `LS-${Math.floor(100 + Math.random() * 900)}`).trim(),
                     price: parsedPrice,
                     condoFee: parsedCondo,
                     iptu: parsedIptu,
                     negotiationType: propForm.negotiationType || 'venda',
-                    propertyType: propForm.propertyType || 'apartamento',
-                    neighborhood: (propForm.neighborhood || 'Meireles').trim(),
-                    city: (propForm.city || 'Fortaleza').trim(),
-                    state: (propForm.state || 'CE').trim().toUpperCase(),
+                    propertyType: propForm.propertyType || 'casa',
+                    neighborhood: (propForm.neighborhood || 'EcoPark 3').trim(),
+                    city: (propForm.city || 'Imperatriz').trim(),
+                    state: (propForm.state || 'MA').trim().toUpperCase(),
                     address: (propForm.address || '').trim(),
                     area: parsedArea,
                     builtArea: parsedBuiltArea > 0 ? parsedBuiltArea : parsedArea,
@@ -2132,7 +2144,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
                   <input
                     type="text"
                     maxLength={10}
-                    placeholder="CE"
+                    placeholder="MA"
                     value={propForm.state || ''}
                     onChange={(e) => setPropForm({ ...propForm, state: e.target.value.toUpperCase() })}
                     className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-100 outline-none focus:border-amber-500 uppercase"
@@ -2146,7 +2158,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
                 </label>
                 <input
                   type="text"
-                  placeholder="Ex: Meireles / Av. Beira-Mar, Fortaleza - CE"
+                  placeholder="Ex: Condomínio EcoPark 3, Imperatriz - MA"
                   value={propForm.address || ''}
                   onChange={(e) => setPropForm({ ...propForm, address: e.target.value })}
                   className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-100 outline-none focus:border-amber-500"
@@ -2615,7 +2627,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
                         title: `Oportunidade Exclusiva: ${selProp.title}`,
                         slug: `oferta-${selProp.slug}`,
                         headline: selProp.title,
-                        subheadline: `Condições exclusivas e aprovação de financiamento em ${selProp.neighborhood} diretamente com Dan Araújo (@danmorei.13, CRECI-CE 28075).`,
+                        subheadline: `Aluguel, venda e atendimento direto em ${selProp.neighborhood} com Lucas Sarmento (@lucassarmento_corretor, CRECI-MA 8.354).`,
                         bannerImage: selProp.mainImage,
                         highlights: selProp.features.slice(0, 4)
                       });
@@ -2774,7 +2786,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
                   <input
                     type="text"
                     required
-                    placeholder="Ex: Beira-Mar / Meireles"
+                    placeholder="Ex: EcoPark 3 / Três Poderes"
                     value={devForm.name || ''}
                     onChange={(e) => setDevForm({ ...devForm, name: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-100 outline-none focus:border-amber-500"
@@ -2927,7 +2939,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ navigate }) => {
                   <input
                     type="text"
                     maxLength={10}
-                    placeholder="CE"
+                    placeholder="MA"
                     value={devForm.state || ''}
                     onChange={(e) => setDevForm({ ...devForm, state: e.target.value.toUpperCase() })}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-100 outline-none focus:border-amber-500 uppercase"

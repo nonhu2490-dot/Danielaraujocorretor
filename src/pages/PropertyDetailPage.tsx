@@ -4,7 +4,13 @@ import { PropertyCard } from '../components/PropertyCard';
 import { FinancingSimulator } from '../components/FinancingSimulator';
 import { Property, LeadInterest, PROPERTY_TYPE_LABELS } from '../types';
 import { formatPriceBRL } from '../lib/format';
-import { DAN_ASSETS, DAN_INSTAGRAM_URL } from '../lib/seedData';
+import { LUCAS_ASSETS, LUCAS_INSTAGRAM_URL, LUCAS_BIO_LINK } from '../lib/seedData';
+import {
+  CinematicReveal,
+  EditorialTextReveal,
+  ParallaxMedia,
+  SpotlightSurface,
+} from '../components/motion/CinematicMotion';
 import {
   Maximize2,
   Bed,
@@ -27,7 +33,6 @@ import {
   ExternalLink,
   Calendar,
   Phone,
-  Clock,
   Download,
   Instagram,
 } from 'lucide-react';
@@ -75,7 +80,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
     setLeadError('');
     if (property) {
       setLeadMessage(
-        `Olá, Dan Araújo! Gostaria de agendar uma visita e receber a ficha completa de "${property.title}" (Cód: ${property.code}).`
+        `Olá, Lucas Sarmento! Gostaria de agendar uma visita e receber a ficha completa de "${property.title}" (Cód: ${property.code}).`
       );
       trackEvent('property_view', {
         targetId: property.id,
@@ -86,11 +91,11 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
   }, [slug, property?.id]);
 
   const galleryImages = useMemo(() => {
-    if (!property) return [DAN_ASSETS.meirelesVistamar];
+    if (!property) return [LUCAS_ASSETS.housePergola];
     const unique = Array.from(
       new Set([property.mainImage, ...(property.gallery || [])].filter(Boolean))
     );
-    return unique.length > 0 ? unique : [DAN_ASSETS.meirelesVistamar];
+    return unique.length > 0 ? unique : [LUCAS_ASSETS.housePergola];
   }, [property]);
 
   // Keyboard controls for lightbox
@@ -166,10 +171,10 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
     property.propertyType === 'comercial' ||
     property.propertyType === 'terreno';
 
-  const cleanWhatsapp = (settings.whatsapp || '558596699347').replace(/\D/g, '');
-  const directWhatsappText = `Olá, Dan Araújo! Vi a página exclusiva do imóvel "${property.title}" (Cód: ${property.code}) no seu site e gostaria de agendar uma visita.`;
+  const cleanWhatsapp = (settings.whatsapp || '5599982000708').replace(/\D/g, '');
+  const directWhatsappText = `Olá, Lucas Sarmento! Vi a página exclusiva do imóvel "${property.title}" (Cód: ${property.code}) no seu site e gostaria de agendar uma visita.`;
   const whatsappUrl = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(directWhatsappText)}`;
-  const instagramUrl = settings.instagramUrl || DAN_INSTAGRAM_URL;
+  const instagramUrl = settings.instagramUrl || LUCAS_INSTAGRAM_URL;
 
   const fullAddress = [property.address, property.neighborhood, property.city, property.state]
     .filter(Boolean)
@@ -285,7 +290,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
       ? [{ label: isIndustrialOrCommercial ? 'Vagas / Pátio' : 'Vagas de Garagem', value: String(property.parkingSpots) }]
       : []),
     { label: 'Bairro', value: property.neighborhood },
-    { label: 'Cidade / UF', value: `${property.city} — ${property.state || 'CE'}` },
+    { label: 'Cidade / UF', value: `${property.city} — ${property.state || 'MA'}` },
     ...(property.address ? [{ label: 'Endereço / Eixo', value: property.address }] : []),
   ];
 
@@ -300,20 +305,22 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8F9FB] text-[#0F172A] pb-20 lg:pb-16">
+    <div className="min-h-screen bg-[#F8F9FB] text-[#0F172A] pb-20 lg:pb-16 overflow-x-clip">
       {/* 1. IMMERSIVE FULL-BLEED LANDING PAGE HERO */}
-      <section className="relative min-h-[64vh] lg:min-h-[72vh] flex flex-col justify-end bg-[#070D19] text-white overflow-hidden">
+      <section className="relative film-grain min-h-[64vh] lg:min-h-[72vh] flex flex-col justify-end bg-[#060B15] text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img
-            src={galleryImages[0]}
-            alt={property.title}
-            referrerPolicy="no-referrer"
-            fetchPriority="high"
-            decoding="async"
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#070D19] via-[#070D19]/60 to-[#070D19]/45" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070D19]/85 via-[#070D19]/35 to-transparent" />
+          <ParallaxMedia className="w-full h-full" offset={42}>
+            <img
+              src={galleryImages[0]}
+              alt={property.title}
+              referrerPolicy="no-referrer"
+              fetchPriority="high"
+              decoding="async"
+              className="w-full h-full object-cover object-center"
+            />
+          </ParallaxMedia>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070D19] via-[#070D19]/60 to-[#070D19]/45 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#070D19]/85 via-[#070D19]/35 to-transparent pointer-events-none" />
         </div>
 
         {/* Top action overlay row */}
@@ -353,18 +360,18 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
                 {typeLabel} · {negLabel} · Cód. {property.code}
               </p>
 
-              <h1
-                className="font-editorial font-bold text-white leading-[1.1] tracking-tight text-balance"
-                style={{ fontSize: 'clamp(1.85rem, 4.4vw, 3.6rem)' }}
-              >
-                {property.title}
-              </h1>
+              <EditorialTextReveal
+                as="h1"
+                immediate
+                text={property.title}
+                className="font-editorial font-bold text-white leading-[1.1] tracking-tight text-balance text-[clamp(1.85rem,4.4vw,3.6rem)]"
+              />
 
               <p className="flex items-center gap-2 text-sm sm:text-base text-slate-200">
                 <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0" />
                 <span>
                   {property.address ? `${property.address} — ` : ''}
-                  {property.neighborhood}, {property.city} - {property.state || 'CE'}
+                  {property.neighborhood}, {property.city} - {property.state || 'MA'}
                 </span>
               </p>
             </div>
@@ -387,7 +394,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
               <div className="flex flex-wrap lg:justify-end gap-2.5">
                 <button
                   onClick={scrollToForm}
-                  className="inline-flex items-center justify-center gap-2 bg-[#C9A227] hover:bg-[#D4AF37] text-[#0B1220] font-bold px-5 py-3 rounded-md text-xs uppercase tracking-wider transition-colors whitespace-nowrap"
+                  className="btn-gold-shimmer inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#C9A227] via-[#DFC05B] to-[#C9A227] text-[#0B1220] font-bold px-5 py-3 rounded-md text-xs uppercase tracking-wider transition-all hover:shadow-[0_6px_22px_-4px_rgba(201,162,39,0.5)] whitespace-nowrap"
                 >
                   <Calendar className="w-4 h-4" />
                   <span>Agendar Visita</span>
@@ -508,25 +515,28 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
           {/* LEFT COLUMN — Editorial Story & Complete Data */}
           <div className="lg:col-span-8 space-y-12">
             {/* 4A. Overview */}
-            <section id="visao-geral" className="scroll-mt-32 space-y-4">
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7A12] block mb-1.5">
-                  01. Apresentação Executiva
-                </span>
-                <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#0B1220]">
-                  Visão geral desta oportunidade
-                </h2>
-              </div>
+            <CinematicReveal>
+              <section id="visao-geral" className="scroll-mt-32 space-y-4">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7A12] block mb-1.5">
+                    01. Apresentação Executiva
+                  </span>
+                  <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#0B1220]">
+                    Visão geral desta oportunidade
+                  </h2>
+                </div>
 
-              <div className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8">
-                <p className="text-sm sm:text-base text-slate-700 leading-[1.78] whitespace-pre-line max-w-[72ch]">
-                  {property.description}
-                </p>
-              </div>
-            </section>
+                <div className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8">
+                  <p className="text-sm sm:text-base text-slate-700 leading-[1.78] whitespace-pre-line max-w-[72ch]">
+                    {property.description}
+                  </p>
+                </div>
+              </section>
+            </CinematicReveal>
 
             {/* 4B. Full Interactive Gallery */}
-            <section id="galeria" className="scroll-mt-32 space-y-4">
+            <CinematicReveal>
+              <section id="galeria" className="scroll-mt-32 space-y-4">
               <div className="flex items-end justify-between gap-4">
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7A12] block mb-1.5">
@@ -618,10 +628,12 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
                   </div>
                 )}
               </div>
-            </section>
+              </section>
+            </CinematicReveal>
 
             {/* 4C. Complete Technical Specification Sheet */}
-            <section id="ficha-tecnica" className="scroll-mt-32 space-y-4">
+            <CinematicReveal>
+              <section id="ficha-tecnica" className="scroll-mt-32 space-y-4">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7A12] block mb-1.5">
                   03. Dados Completos
@@ -650,11 +662,13 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
                   ))}
                 </dl>
               </div>
-            </section>
+              </section>
+            </CinematicReveal>
 
             {/* 4D. Infrastructure & Differentials */}
             {property.features && property.features.length > 0 && (
-              <section id="infraestrutura" className="scroll-mt-32 space-y-4">
+              <CinematicReveal>
+                <section id="infraestrutura" className="scroll-mt-32 space-y-4">
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7A12] block mb-1.5">
                     04. Diferenciais &amp; Estrutura
@@ -677,7 +691,8 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
                     ))}
                   </div>
                 </div>
-              </section>
+                </section>
+              </CinematicReveal>
             )}
 
             {/* 4E. Video Presentation */}
@@ -756,101 +771,121 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
             )}
 
             {/* 4G. Location & Accessibility */}
-            <section id="localizacao" className="scroll-mt-32 space-y-4">
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7A12] block mb-1.5">
-                  05. Posicionamento Estratégico
-                </span>
-                <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#0B1220]">
-                  Localização e Entorno
-                </h2>
-              </div>
-
-              <div className="bg-[#0B1220] text-white rounded-xl p-6 sm:p-8 border border-[#1E293B] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                <div className="space-y-2">
-                  <p className="text-xs uppercase tracking-widest text-[#D4AF37] font-semibold">
-                    {property.city} — {property.state || 'CE'}
-                  </p>
-                  <p className="font-editorial text-xl sm:text-2xl font-bold text-white">
-                    {property.neighborhood}
-                  </p>
-                  {property.address && (
-                    <p className="text-sm text-slate-300 max-w-xl">{property.address}</p>
-                  )}
+            <CinematicReveal>
+              <section id="localizacao" className="scroll-mt-32 space-y-4">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7A12] block mb-1.5">
+                    05. Posicionamento Estratégico
+                  </span>
+                  <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#0B1220]">
+                    Localização e Entorno
+                  </h2>
                 </div>
 
-                <a
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[#C9A227] hover:bg-[#D4AF37] text-[#0B1220] font-bold text-xs uppercase tracking-wider transition-colors whitespace-nowrap shrink-0"
+                <SpotlightSurface
+                  spotColor="rgba(201, 162, 39, 0.16)"
+                  className="bg-[#060B15] bg-architectural-grid text-white rounded-xl p-6 sm:p-8 border border-[#1E293B] flex flex-col sm:flex-row sm:items-center justify-between gap-6"
                 >
-                  <MapPin className="w-4 h-4" />
-                  <span>Abrir no Google Maps</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </section>
+                  <div className="space-y-2 relative z-10">
+                    <p className="text-xs uppercase tracking-widest text-[#EBD27B] font-semibold">
+                      {property.city} — {property.state || 'MA'}
+                    </p>
+                    <p className="font-editorial text-xl sm:text-2xl font-bold text-white">
+                      {property.neighborhood}
+                    </p>
+                    {property.address && (
+                      <p className="text-sm text-slate-300 max-w-xl">{property.address}</p>
+                    )}
+                  </div>
+
+                  <a
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-gold-shimmer relative z-10 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-gradient-to-r from-[#C9A227] via-[#DFC05B] to-[#C9A227] text-[#0B1220] font-bold text-xs uppercase tracking-wider transition-all whitespace-nowrap shrink-0"
+                  >
+                    <MapPin className="w-4 h-4" />
+                    <span>Abrir no Google Maps</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </SpotlightSurface>
+              </section>
+            </CinematicReveal>
 
             {/* 4H. Financing & Investment Simulator */}
             {property.price > 0 && (
-              <section id="financiamento" className="scroll-mt-32 space-y-4">
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7A12] block mb-1.5">
-                    06. Planejamento Financeiro
-                  </span>
-                  <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#0B1220]">
-                    Simulação de Condições
-                  </h2>
-                </div>
-                <FinancingSimulator propertyPrice={property.price} propertyTitle={property.title} />
-              </section>
+              <CinematicReveal>
+                <section id="financiamento" className="scroll-mt-32 space-y-4">
+                  <div>
+                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7A12] block mb-1.5">
+                      06. Planejamento Financeiro
+                    </span>
+                    <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#0B1220]">
+                      Simulação de Condições
+                    </h2>
+                  </div>
+                  <FinancingSimulator propertyPrice={property.price} propertyTitle={property.title} />
+                </section>
+              </CinematicReveal>
             )}
 
             {/* 4I. Institutional Trust Block (Official Portrait / Verified Info) */}
-            <section className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
-              <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#0B1220] border-2 border-[#C9A227]/50 overflow-hidden shrink-0 shadow-md">
-                <img
-                  src={settings.avatarUrl || DAN_ASSETS.avatarCircle}
-                  alt={settings.brokerName || 'Dan Araújo'}
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover object-top"
-                />
-              </div>
-
-              <div className="space-y-2 text-center sm:text-left">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A7A12]">
-                  Consultor Imobiliário · {settings.creci || 'CRECI-CE 28075'}
-                </p>
-                <h3 className="font-editorial text-xl font-bold text-[#0B1220]">
-                  Atendimento direto com {settings.brokerName || 'Dan Araújo'}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl">
-                  Especialista Avaliador de Imóveis de Alto Padrão em Fortaleza - CE — Meireles, Beira-Mar, Aldeota, Luciano Cavalcante e Eusébio. Fazemos a aprovação do seu financiamento bancário.
-                </p>
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-1.5 pt-1 text-xs text-slate-700 tabular-nums">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-[#C9A227]" />
-                    (85) 9669-9347
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#C9A227]" />
-                    Aberta 24 horas
-                  </span>
-                  <a
-                    href={instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:text-[#9A7A12] transition-colors"
-                  >
-                    <Instagram className="w-3.5 h-3.5 text-[#C9A227]" />
-                    @danmorei.13
-                  </a>
+            <CinematicReveal>
+              <section className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
+                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#0B1220] border-2 border-[#C9A227]/50 overflow-hidden shrink-0 shadow-md">
+                  <img
+                    src={settings.avatarUrl || LUCAS_ASSETS.avatarCircle}
+                    alt={settings.brokerName || 'Lucas Sarmento'}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (target.dataset.fallbackApplied) return;
+                      target.dataset.fallbackApplied = '1';
+                      target.src = LUCAS_ASSETS.avatarCircle;
+                    }}
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
-              </div>
-            </section>
+
+                <div className="space-y-2 text-center sm:text-left">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A7A12]">
+                    Corretor de Imóveis · {settings.creci || 'CRECI-MA 8.354'}
+                  </p>
+                  <h3 className="font-editorial text-xl font-bold text-[#0B1220]">
+                    Atendimento direto com {settings.brokerName || 'Lucas Sarmento'}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl">
+                    Aluguel • Venda • Compra • Administração em Imperatriz - MA — EcoPark 3, Três Poderes, Parque das Mansões e Jardim Tropical. Fala com o seu &ldquo;Corretor&rdquo;.
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-1.5 pt-1 text-xs text-slate-700 tabular-nums">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Phone className="w-3.5 h-3.5 text-[#C9A227]" />
+                      (99) 98200-0708
+                    </span>
+                    <a
+                      href={LUCAS_BIO_LINK}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 hover:text-[#9A7A12] transition-colors"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5 text-[#C9A227]" />
+                      bit.ly/Lucassarmentocorretor
+                    </a>
+                    <a
+                      href={instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 hover:text-[#9A7A12] transition-colors"
+                    >
+                      <Instagram className="w-3.5 h-3.5 text-[#C9A227]" />
+                      @lucassarmento_corretor
+                    </a>
+                  </div>
+                </div>
+              </section>
+            </CinematicReveal>
           </div>
 
           {/* RIGHT COLUMN — High-Conversion Sticky Consultation Card */}
@@ -880,10 +915,10 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { targetId: property.id, targetTitle: property.title })}
-                className="w-full flex items-center justify-center gap-2 bg-[#C9A227] hover:bg-[#D4AF37] text-[#0B1220] font-bold py-3.5 px-4 rounded-md text-xs uppercase tracking-wider transition-colors"
+                className="btn-gold-shimmer w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#C9A227] via-[#DFC05B] to-[#C9A227] text-[#0B1220] font-bold py-3.5 px-4 rounded-md text-xs uppercase tracking-wider transition-all hover:shadow-[0_6px_22px_-4px_rgba(201,162,39,0.5)]"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp (85) 9669-9347</span>
+                <span>WhatsApp (99) 98200-0708</span>
               </a>
 
               <div className="pt-5 border-t border-slate-100">
@@ -891,7 +926,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
                   Agendar Visita Técnica
                 </h3>
                 <p className="text-xs text-slate-500 mb-4">
-                  Receba ficha técnica completa e confirme o melhor horário com {settings.brokerName || 'Dan Araújo'}.
+                  Receba ficha técnica completa e confirme o melhor horário com {settings.brokerName || 'Lucas Sarmento'}.
                 </p>
 
                 {!leadSuccess ? (
@@ -954,7 +989,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
 
               <div className="flex items-center gap-2 text-[11px] text-slate-500 pt-1">
                 <ShieldCheck className="w-4 h-4 text-[#C9A227] shrink-0" />
-                <span>Atendimento seguro · {settings.creci || 'CRECI-CE 28075'}</span>
+                <span>Atendimento seguro · {settings.creci || 'CRECI-MA 8.354'}</span>
               </div>
             </div>
           </aside>

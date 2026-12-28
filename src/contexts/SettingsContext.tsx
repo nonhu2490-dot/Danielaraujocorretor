@@ -22,8 +22,8 @@ import {
   initialDevelopments,
   initialLandingPages,
   isDemoShowcaseProperty,
-  normalizeDanAssetUrl,
-  DAN_ASSETS
+  normalizeLucasAssetUrl,
+  LUCAS_ASSETS
 } from '../lib/seedData';
 
 interface SettingsContextType {
@@ -50,18 +50,18 @@ interface SettingsContextType {
 }
 
 const STORAGE_KEYS = {
-  SETTINGS: 'dan_araujo_site_settings_v2',
-  PROPERTIES: 'dan_araujo_properties_v2',
-  DEVELOPMENTS: 'dan_araujo_developments_v2',
-  LANDING_PAGES: 'dan_araujo_landing_pages_v2',
-  LEADS: 'dan_araujo_leads_v2',
+  SETTINGS: 'lucas_sarmento_site_settings_v3',
+  PROPERTIES: 'lucas_sarmento_properties_v3',
+  DEVELOPMENTS: 'lucas_sarmento_developments_v3',
+  LANDING_PAGES: 'lucas_sarmento_landing_pages_v3',
+  LEADS: 'lucas_sarmento_leads_v3',
 };
 
 function normalizePropertyMedia(p: Property): Property {
-  const mainImage = normalizeDanAssetUrl(p.mainImage, DAN_ASSETS.meirelesVistamar);
+  const mainImage = normalizeLucasAssetUrl(p.mainImage, LUCAS_ASSETS.housePergola);
   const rawGallery = Array.isArray(p.gallery) ? p.gallery : [];
   const gallery = rawGallery
-    .map((img) => normalizeDanAssetUrl(img, mainImage))
+    .map((img) => normalizeLucasAssetUrl(img, mainImage))
     .filter(Boolean);
   return {
     ...p,
@@ -73,19 +73,19 @@ function normalizePropertyMedia(p: Property): Property {
 function normalizeDevelopmentMedia(d: Development): Development {
   const rawImages = Array.isArray(d.images) ? d.images : [];
   const images = rawImages
-    .map((img) => normalizeDanAssetUrl(img, DAN_ASSETS.beiramarTower))
+    .map((img) => normalizeLucasAssetUrl(img, LUCAS_ASSETS.housePergola))
     .filter(Boolean);
   return {
     ...d,
-    images: images.length > 0 ? Array.from(new Set(images)) : [DAN_ASSETS.beiramarTower],
+    images: images.length > 0 ? Array.from(new Set(images)) : [LUCAS_ASSETS.housePergola],
   };
 }
 
 function normalizeLandingPageMedia(lp: LandingPage): LandingPage {
-  const bannerImage = normalizeDanAssetUrl(lp.bannerImage, DAN_ASSETS.meirelesVistamar);
+  const bannerImage = normalizeLucasAssetUrl(lp.bannerImage, LUCAS_ASSETS.housePergola);
   const rawGallery = Array.isArray(lp.gallery) ? lp.gallery : [];
   const gallery = rawGallery
-    .map((img) => normalizeDanAssetUrl(img, bannerImage))
+    .map((img) => normalizeLucasAssetUrl(img, bannerImage))
     .filter(Boolean);
   return {
     ...lp,
@@ -188,8 +188,8 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return {
       ...initialSiteSettings,
       ...cached,
-      logoUrl: normalizeDanAssetUrl(cached.logoUrl, DAN_ASSETS.logo),
-      avatarUrl: normalizeDanAssetUrl(cached.avatarUrl, DAN_ASSETS.portraitClean),
+      logoUrl: normalizeLucasAssetUrl(cached.logoUrl, LUCAS_ASSETS.logo),
+      avatarUrl: normalizeLucasAssetUrl(cached.avatarUrl, LUCAS_ASSETS.portraitClean),
     };
   });
   const [properties, setProperties] = useState<Property[]>(() => {
@@ -241,13 +241,16 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         joined.includes('edson ferreira') ||
         joined.includes('edson@galpao') ||
         joined.includes('69.322') ||
-        joined.includes('lucas sarmento') ||
-        joined.includes('lucassarmento') ||
-        joined.includes('8.354') ||
-        joined.includes('imperatriz') ||
+        joined.includes('dan araújo') ||
+        joined.includes('dan araujo') ||
+        joined.includes('danmorei') ||
+        joined.includes('28075') ||
+        joined.includes('fortaleza') ||
+        joined.includes('dan-logo') ||
+        joined.includes('/images/dan/') ||
         raw.whatsapp === '5511999999999' ||
         raw.whatsapp === '5511940061001' ||
-        raw.whatsapp === '5599982000708' ||
+        raw.whatsapp === '558596699347' ||
         Boolean(raw.creci && raw.creci.includes('pendente'))
       );
     };
@@ -261,29 +264,44 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         };
         return { data: migratedData, migrated: true };
       }
+      const isStaleHost = (u?: string) => {
+        if (!u) return false;
+        const l = u.toLowerCase();
+        return (
+          l.includes('ais-dev-') ||
+          l.includes('ais-pre-') ||
+          l.includes('.run.app') ||
+          l.includes('://localhost') ||
+          l.includes('://127.0.0.1') ||
+          l.includes('postimg.cc')
+        );
+      };
       const isOldLogo =
         !raw.logoUrl ||
+        isStaleHost(raw.logoUrl) ||
         raw.logoUrl.includes('3xMpQdvV') ||
         raw.logoUrl.includes('skyline') ||
         raw.logoUrl.includes('RhPjD53T') ||
         raw.logoUrl.includes('goldville_logo') ||
-        raw.logoUrl.includes('lucas-logo');
+        raw.logoUrl.includes('dan-logo') ||
+        raw.logoUrl.includes('lucas-logo.svg');
       const isOldAvatar =
         !raw.avatarUrl ||
+        isStaleHost(raw.avatarUrl) ||
         raw.avatarUrl.includes('unsplash') ||
         raw.avatarUrl.includes('Whats-App-Image') ||
         raw.avatarUrl.includes('V6v7JDFN') ||
         raw.avatarUrl.includes('broker_edson') ||
         raw.avatarUrl.includes('goldville_logo') ||
-        raw.avatarUrl.includes('lucas_');
+        raw.avatarUrl.includes('dan_');
       return {
         data: {
           ...initialSiteSettings,
           ...raw,
-          logoUrl: isOldLogo ? DAN_ASSETS.logo : normalizeDanAssetUrl(raw.logoUrl, DAN_ASSETS.logo),
-          avatarUrl: isOldAvatar ? DAN_ASSETS.portraitClean : normalizeDanAssetUrl(raw.avatarUrl, DAN_ASSETS.portraitClean),
+          logoUrl: isOldLogo ? LUCAS_ASSETS.logo : normalizeLucasAssetUrl(raw.logoUrl, LUCAS_ASSETS.logo),
+          avatarUrl: isOldAvatar ? LUCAS_ASSETS.portraitClean : normalizeLucasAssetUrl(raw.avatarUrl, LUCAS_ASSETS.portraitClean),
         },
-        migrated: false,
+        migrated: isOldLogo && !raw.logoUrl?.includes('/lucas-logo-oficial.png'),
       };
     };
 
@@ -500,14 +518,14 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     const galleryClean = Array.from(
       new Set([propertyData.mainImage, ...(propertyData.gallery || [])].filter((u): u is string => Boolean(u && u.trim())))
     );
-    const safeMainImage = propertyData.mainImage?.trim() || galleryClean[0] || DAN_ASSETS.meirelesVistamar;
+    const safeMainImage = propertyData.mainImage?.trim() || galleryClean[0] || LUCAS_ASSETS.housePergola;
 
     const newProperty: Property = sanitizeForFirestore({
       ...propertyData,
       id,
       title: safeTitle,
       slug: safeSlug,
-      code: (propertyData.code || `DA-${Math.floor(100 + Math.random() * 900)}`).trim(),
+      code: (propertyData.code || `LS-${Math.floor(100 + Math.random() * 900)}`).trim(),
       price: Number(propertyData.price) || 0,
       condoFee: Number(propertyData.condoFee) || 0,
       iptu: Number(propertyData.iptu) || 0,
@@ -518,10 +536,10 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       bathrooms: Number(propertyData.bathrooms) || 0,
       parkingSpots: Number(propertyData.parkingSpots) || 0,
       negotiationType: propertyData.negotiationType || 'venda',
-      propertyType: propertyData.propertyType || 'apartamento',
-      neighborhood: (propertyData.neighborhood || 'Meireles').trim(),
-      city: (propertyData.city || 'Fortaleza').trim(),
-      state: (propertyData.state || 'CE').trim(),
+      propertyType: propertyData.propertyType || 'casa',
+      neighborhood: (propertyData.neighborhood || 'EcoPark 3').trim(),
+      city: (propertyData.city || 'Imperatriz').trim(),
+      state: (propertyData.state || 'MA').trim(),
       address: (propertyData.address || '').trim(),
       description: propertyData.description || '',
       features: Array.isArray(propertyData.features) ? propertyData.features : [],
@@ -636,9 +654,9 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       name: safeName,
       slug: safeSlug,
       developer: (devData.developer || 'Incorporadora Parceira').trim(),
-      neighborhood: (devData.neighborhood || 'Beira-Mar').trim(),
-      city: (devData.city || 'Fortaleza').trim(),
-      state: (devData.state || 'CE').trim(),
+      neighborhood: (devData.neighborhood || 'EcoPark 3').trim(),
+      city: (devData.city || 'Imperatriz').trim(),
+      state: (devData.state || 'MA').trim(),
       description: devData.description || '',
       minPrice: Number(devData.minPrice) || 0,
       maxPrice: Number(devData.maxPrice) || 0,
@@ -647,7 +665,7 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       features: Array.isArray(devData.features) ? devData.features : [],
       images: Array.isArray(devData.images) && devData.images.length > 0
         ? devData.images
-        : [DAN_ASSETS.beiramarTower],
+        : [LUCAS_ASSETS.housePergola],
       videos: Array.isArray(devData.videos) ? devData.videos : (devData.videoUrl ? [devData.videoUrl] : []),
       videoUrl: devData.videoUrl || (devData.videos && devData.videos[0]) || '',
       attachments: Array.isArray(devData.attachments) ? devData.attachments : [],
@@ -723,7 +741,7 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       headline: lpData.headline || lpData.title || '',
       subheadline: lpData.subheadline || '',
       targetType: lpData.targetType || 'property',
-      bannerImage: lpData.bannerImage || DAN_ASSETS.meirelesVistamar,
+      bannerImage: lpData.bannerImage || LUCAS_ASSETS.housePergola,
       gallery: Array.isArray(lpData.gallery) ? lpData.gallery : [],
       highlights: Array.isArray(lpData.highlights) ? lpData.highlights : [],
       published: lpData.published !== undefined ? Boolean(lpData.published) : true,

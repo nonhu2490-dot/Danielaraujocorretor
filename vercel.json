@@ -22,7 +22,13 @@
       ]
     },
     {
-      "source": "/dan-logo.svg",
+      "source": "/lucas-logo.svg",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/lucas-logo-oficial.png",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400" }
       ]
@@ -34,7 +40,7 @@
       "destination": "/api/$1"
     },
     {
-      "source": "/((?!api/|images/|assets/|.*\\..*).*)",
+      "source": "/((?!api/|images/|assets/|lucas-logo-oficial\\.png|lucas-logo\\.svg|favicon\\.ico|.*\\..*).*)",
       "destination": "/index.html"
     }
   ]

@@ -1,101 +1,121 @@
 import { Property, Development, LandingPage, SiteSettings } from '../types';
+import lucasLogoOficial from '../assets/lucas/lucas-logo-oficial.png';
+import lucasAvatarCircle from '../assets/lucas/lucas_avatar_circle.png';
+import lucasPortraitClean from '../assets/lucas/lucas_portrait_clean.jpg';
+import lucasHousePergola from '../assets/lucas/lucas_house_pergola.jpg';
+import lucasHouseWoodGarage from '../assets/lucas/lucas_house_wood_garage.jpg';
+import lucasLivingModern from '../assets/lucas/lucas_living_modern.jpg';
+import lucasHouseWideInterior from '../assets/lucas/lucas_house_wide_interior.jpg';
+import lucasEcopark3Ext from '../assets/lucas/lucas_ecopark3_ext.jpg';
+import lucasEcopark3Patio from '../assets/lucas/lucas_ecopark3_patio.jpg';
+import lucasAptTresPoderes from '../assets/lucas/lucas_apt_tres_poderes.jpg';
+import lucasAptSofa from '../assets/lucas/lucas_apt_sofa.jpg';
+import lucasTresPoderesView from '../assets/lucas/lucas_tres_poderes_view.jpg';
+import lucasParqueMansoes from '../assets/lucas/lucas_parque_mansoes.jpg';
 
-export const DAN_INSTAGRAM_URL =
-  'https://www.instagram.com/danmorei.13?gwpx=ZWdva3dzdHppcjg0';
+export const LUCAS_INSTAGRAM_URL =
+  'https://www.instagram.com/lucassarmento_corretor?knvt=MWZ6bTFjdW55Y24xeA==';
 
-export const DAN_WHATSAPP_SHORTLINK = 'https://wa.me/message/ZZYFX5FQBRDZM1';
-
-export const DAN_LOGO_URL = '/dan-logo.svg';
+export const LUCAS_BIO_LINK = 'https://bit.ly/Lucassarmentocorretor';
 
 /**
- * Stable, unhashed public asset paths copied verbatim to dist/ on every Vite/Vercel build.
- * Guarantees 100% consistent image URLs across AI Studio, Vercel deploys, Firestore, and localStorage.
+ * Bundled official transparent white PNG logo (guaranteed to appear identically on Vercel and locally).
+ * Also mirrored at /lucas-logo-oficial.png in public/ for external/legacy references.
  */
-const danAvatarCircle = '/images/dan/dan_avatar_circle.png';
-const danPortraitClean = '/images/dan/dan_portrait_clean.jpg';
-const danBrandCard = '/images/dan/dan_brand_card.jpg';
-const danMeirelesVistamar = '/images/dan/dan_meireles_vistamar.jpg';
-const danBeiramarTower = '/images/dan/dan_beiramar_tower.jpg';
-const danToninoLobby = '/images/dan/dan_tonino_lobby.jpg';
-const danLivingLuxury = '/images/dan/dan_living_luxury.jpg';
-const danDiningHammock = '/images/dan/dan_dining_hammock.jpg';
-const danAptSeaview = '/images/dan/dan_apt_seaview.jpg';
-const danOpenLiving = '/images/dan/dan_open_living.jpg';
-const danResortPool = '/images/dan/dan_resort_pool.jpg';
-const danRooftopPool = '/images/dan/dan_rooftop_pool.jpg';
-const danGlassBuilding = '/images/dan/dan_glass_building.jpg';
-const danCoastalTower = '/images/dan/dan_coastal_tower.jpg';
-const danConnectLobby = '/images/dan/dan_connect_lobby.jpg';
-const danTowerFortaleza = '/images/dan/dan_tower_fortaleza.jpg';
+export const LUCAS_LOGO_URL = lucasLogoOficial;
 
-export const DAN_ASSETS = {
-  logo: DAN_LOGO_URL,
-  avatarCircle: danAvatarCircle,
-  portraitClean: danPortraitClean,
-  brandCard: danBrandCard,
-  meirelesVistamar: danMeirelesVistamar,
-  beiramarTower: danBeiramarTower,
-  toninoLobby: danToninoLobby,
-  livingLuxury: danLivingLuxury,
-  diningHammock: danDiningHammock,
-  aptSeaview: danAptSeaview,
-  openLiving: danOpenLiving,
-  resortPool: danResortPool,
-  rooftopPool: danRooftopPool,
-  glassBuilding: danGlassBuilding,
-  coastalTower: danCoastalTower,
-  connectLobby: danConnectLobby,
-  towerFortaleza: danTowerFortaleza,
+export const LUCAS_ASSETS = {
+  logo: LUCAS_LOGO_URL,
+  avatarCircle: lucasAvatarCircle,
+  portraitClean: lucasPortraitClean,
+  housePergola: lucasHousePergola,
+  houseWoodGarage: lucasHouseWoodGarage,
+  livingModern: lucasLivingModern,
+  houseWideInterior: lucasHouseWideInterior,
+  ecopark3Ext: lucasEcopark3Ext,
+  ecopark3Patio: lucasEcopark3Patio,
+  aptTresPoderes: lucasAptTresPoderes,
+  aptSofa: lucasAptSofa,
+  tresPoderesView: lucasTresPoderesView,
+  parqueMansoes: lucasParqueMansoes,
 };
 
-const KNOWN_DAN_FILES: Record<string, string> = {
-  dan_avatar_circle: danAvatarCircle,
-  dan_portrait_clean: danPortraitClean,
-  dan_brand_card: danBrandCard,
-  dan_meireles_vistamar: danMeirelesVistamar,
-  dan_beiramar_tower: danBeiramarTower,
-  dan_tonino_lobby: danToninoLobby,
-  dan_living_luxury: danLivingLuxury,
-  dan_dining_hammock: danDiningHammock,
-  dan_apt_seaview: danAptSeaview,
-  dan_open_living: danOpenLiving,
-  dan_resort_pool: danResortPool,
-  dan_rooftop_pool: danRooftopPool,
-  dan_glass_building: danGlassBuilding,
-  dan_coastal_tower: danCoastalTower,
-  dan_connect_lobby: danConnectLobby,
-  dan_tower_fortaleza: danTowerFortaleza,
+const KNOWN_LUCAS_FILES: Record<string, string> = {
+  'lucas-logo-oficial': lucasLogoOficial,
+  lucas_avatar_circle: lucasAvatarCircle,
+  lucas_portrait_clean: lucasPortraitClean,
+  lucas_house_pergola: lucasHousePergola,
+  lucas_house_wood_garage: lucasHouseWoodGarage,
+  lucas_living_modern: lucasLivingModern,
+  lucas_house_wide_interior: lucasHouseWideInterior,
+  lucas_ecopark3_ext: lucasEcopark3Ext,
+  lucas_ecopark3_patio: lucasEcopark3Patio,
+  lucas_apt_tres_poderes: lucasAptTresPoderes,
+  lucas_apt_sofa: lucasAptSofa,
+  lucas_tres_poderes_view: lucasTresPoderesView,
+  lucas_parque_mansoes: lucasParqueMansoes,
 };
 
 /**
- * Normalizes stale Vite-hashed local URLs or legacy broker local paths to permanent /images/dan/* URLs.
- * Never alters external HTTPS URLs (such as Vercel Blob uploads) or data URIs.
+ * Normalizes stale preview hosts (ais-dev, ais-pre, run.app, localhost), hotlink-blocked postimg links,
+ * unhashed /images/lucas/* paths, and legacy broker paths to Vite-bundled assets that always load on Vercel.
+ * Leaves valid external CDN URLs (e.g. Vercel Blob Storage) and data URIs untouched.
  */
-export function normalizeDanAssetUrl(
+export function normalizeLucasAssetUrl(
   url: string | undefined | null,
-  fallback: string = danMeirelesVistamar
+  fallback: string = lucasHousePergola
 ): string {
   const trimmed = (url || '').trim();
   if (!trimmed) return fallback;
-  if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:')) {
+
+  if (trimmed.startsWith('data:') || trimmed.startsWith('blob:')) {
     return trimmed;
   }
-  if (trimmed.startsWith('/images/dan/') || trimmed === DAN_LOGO_URL) {
+
+  const lower = trimmed.toLowerCase();
+
+  // Always preserve real Vercel Blob Storage uploads verbatim
+  if (lower.includes('blob.vercel-storage.com')) {
     return trimmed;
   }
-  if (trimmed.includes('lucas-logo') || trimmed.includes('goldville_logo')) {
-    return DAN_LOGO_URL;
+
+  if (
+    lower.includes('dan-logo') ||
+    lower.includes('goldville_logo') ||
+    lower.includes('lucas-logo.svg') ||
+    lower.includes('lucas-logo-oficial') ||
+    lower.includes('postimg.cc')
+  ) {
+    return LUCAS_LOGO_URL;
   }
-  for (const [key, permanentPath] of Object.entries(KNOWN_DAN_FILES)) {
-    if (trimmed.includes(key)) {
-      return permanentPath;
+
+  for (const [key, bundledAsset] of Object.entries(KNOWN_LUCAS_FILES)) {
+    if (lower.includes(key)) {
+      return bundledAsset;
     }
   }
+
+  // Never trust temporary AI Studio preview URLs or localhost URLs saved in Firestore — they fail on Vercel.
+  if (
+    lower.includes('ais-dev-') ||
+    lower.includes('ais-pre-') ||
+    lower.includes('.run.app') ||
+    lower.includes('://localhost') ||
+    lower.includes('://127.0.0.1')
+  ) {
+    return fallback;
+  }
+
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    return trimmed;
+  }
+
   if (
     trimmed.startsWith('/assets/') ||
+    trimmed.startsWith('/images/dan/') ||
     trimmed.startsWith('/images/lucas/') ||
     trimmed.includes('/src/assets/') ||
-    trimmed.includes('lucas_') ||
+    trimmed.includes('dan_') ||
     trimmed.includes('broker_edson') ||
     trimmed.includes('hero_industrial') ||
     trimmed.includes('hero_logistics') ||
@@ -104,17 +124,18 @@ export function normalizeDanAssetUrl(
   ) {
     return fallback;
   }
+
   return trimmed;
 }
 
 /** Prefix used strictly for initial showcase properties that vanish automatically when the user adds their first real property. */
-export const DEMO_PROPERTY_PREFIX = 'demo-dan-';
+export const DEMO_PROPERTY_PREFIX = 'demo-lucas-';
 
 export function isDemoShowcaseProperty(p: Pick<Property, 'id'>): boolean {
   if (!p?.id) return false;
   return (
     p.id.startsWith(DEMO_PROPERTY_PREFIX) ||
-    p.id.startsWith('demo-lucas-') ||
+    p.id.startsWith('demo-dan-') ||
     p.id.startsWith('prop-dan-') ||
     p.id.startsWith('prop-goldville-') ||
     p.id.startsWith('prop-savio-')
@@ -123,148 +144,148 @@ export function isDemoShowcaseProperty(p: Pick<Property, 'id'>): boolean {
 
 export const initialSiteSettings: SiteSettings = {
   id: 'global',
-  brokerName: 'Dan Araújo',
-  commercialName: 'Dan Araújo',
-  creci: 'CRECI-CE 28075',
-  phone: '(85) 9669-9347',
-  whatsapp: '558596699347',
+  brokerName: 'Lucas Sarmento',
+  commercialName: 'Lucas Sarmento',
+  creci: 'CRECI-MA 8.354',
+  phone: '(99) 98200-0708',
+  whatsapp: '5599982000708',
   email: '',
-  address: 'Fortaleza - CE · Meireles, Beira-Mar, Aldeota, Luciano Cavalcante e Eusébio',
-  instagramUrl: DAN_INSTAGRAM_URL,
+  address: 'Imperatriz - MA · EcoPark 3, Três Poderes, Parque das Mansões e Jardim Tropical',
+  instagramUrl: LUCAS_INSTAGRAM_URL,
   facebookUrl: '',
   linkedinUrl: '',
   youtubeUrl: '',
-  bio: 'Dan Araújo (CRECI-CE 28075) é Especialista Avaliador de Imóveis e Corretor de Imóveis de Alto Padrão em Fortaleza - CE. Associado a @moreira_freitas.imoveis e CEO @escudodigit. Atendimento 24 horas com foco em imóveis exclusivos e aprovação de financiamento bancário.',
+  bio: 'Lucas Sarmento (CRECI-MA 8.354) é Corretor de Imóveis em Imperatriz - MA com atuação completa em Aluguel, Venda, Compra e Administração. Fala com o seu "Corretor".',
   aboutExperience:
-    'Especialista em imóveis exclusivos de alto padrão em Fortaleza e Região Metropolitana — Meireles, Beira-Mar, Aldeota, Luciano Cavalcante, Cocó e Eusébio. Avaliação especializada de imóveis, consultoria para compra, venda e lançamentos, e assessoria completa para aprovação do seu financiamento bancário.',
-  heroTitle: 'Imóveis de Alto Padrão e Exclusivos em Fortaleza',
+    'Atendimento próximo, transparente e consultivo em Imperatriz - MA. Seleção de casas em condomínio fechado, apartamentos mobiliados porteira fechada, opções para famílias grandes e locações bem localizadas no EcoPark 3, Três Poderes, Parque das Mansões e Jardim Tropical.',
+  heroTitle: 'Fala com o seu "Corretor" em Imperatriz',
   heroSubtitle:
-    'Conectando pessoas aos melhores negócios no Meireles, Beira-Mar, Aldeota, Luciano Cavalcante e Eusébio — com avaliação especializada e aprovação de financiamento bancário.',
-  heroBadge: 'CRECI-CE 28075 · Fortaleza - CE',
+    'Aluguel • Venda • Compra • Administração — casas em condomínio fechado, apartamentos mobiliados e oportunidades reais nos melhores bairros de Imperatriz - MA.',
+  heroBadge: 'CRECI-MA 8.354 · Imperatriz - MA',
   primaryColor: '#C9A227',
-  avatarUrl: danPortraitClean,
-  logoUrl: DAN_LOGO_URL,
-  confirmationNotice: 'Dan Araújo · @danmorei.13 · Aberta 24 horas',
+  avatarUrl: lucasPortraitClean,
+  logoUrl: LUCAS_LOGO_URL,
+  confirmationNotice: 'Lucas Sarmento · @lucassarmento_corretor · Imperatriz - MA',
   updatedAt: new Date().toISOString(),
 };
 
 /**
- * 3 Complete Showcase Properties (based on real Fortaleza - CE listings visible on @danmorei.13).
+ * 3 Complete Showcase Properties (based on real Imperatriz - MA listings visible on @lucassarmento_corretor).
  * Automatically disappear from the catalog and admin panel the moment the user registers their first real property.
  */
 export const initialProperties: Property[] = [
   {
-    id: 'demo-dan-meireles-vistamar',
-    title: 'Apartamento Vista Mar no Meireles — Alto Padrão',
-    slug: 'apartamento-vista-mar-meireles-fortaleza',
-    code: 'DA-101',
-    price: 1090000,
+    id: 'demo-lucas-ecopark3',
+    title: 'Casa Espaçosa no Condomínio EcoPark 3 — 4 Quartos (2 Suítes)',
+    slug: 'casa-espacosa-condominio-ecopark-3-imperatriz',
+    code: 'LS-101',
+    price: 680000,
     condoFee: 0,
     iptu: 0,
     negotiationType: 'venda',
-    propertyType: 'apartamento',
-    neighborhood: 'Meireles',
-    city: 'Fortaleza',
-    state: 'CE',
-    address: 'Bairro Meireles, Fortaleza - CE',
-    area: 120,
-    builtArea: 120,
-    bedrooms: 3,
-    suites: 3,
-    bathrooms: 4,
+    propertyType: 'casa',
+    neighborhood: 'EcoPark 3',
+    city: 'Imperatriz',
+    state: 'MA',
+    address: 'Condomínio Fechado EcoPark 3, Imperatriz - MA',
+    area: 250,
+    builtArea: 195,
+    bedrooms: 4,
+    suites: 2,
+    bathrooms: 3,
     parkingSpots: 2,
     description:
-      'Apartamento de alto padrão com vista mar no Meireles, um dos bairros mais valorizados e desejados de Fortaleza - CE.\n\nAmbientes amplos, iluminados e ventilados naturalmente, com sala de estar e jantar integradas à varanda com vista livre, projeto luminotécnico em gesso, acabamento sofisticado e excelente planta para moradia ou investimento patrimonial.\n\nAssessoria direta com Dan Araújo (CRECI-CE 28075) — especialista avaliador e aprovação do seu financiamento bancário.',
+      'Casa espaçosa localizada no Condomínio Fechado EcoPark 3 em Imperatriz - MA, ideal para quem busca espaço, privacidade e segurança 24 horas para toda a família.\n\nSão 04 quartos sendo 02 suítes, ambientes amplos e arejados, quintal com ótimo espaço para lazer e convivência, além de toda a tranquilidade de um condomínio fechado.\n\nAtendimento direto com Lucas Sarmento (CRECI-MA 8.354). Fala com o seu "Corretor" pelo WhatsApp (99) 98200-0708.',
     features: [
-      'Vista mar definitiva no Meireles',
-      'Ambientes integrados com varanda',
-      'Projeto luminotécnico em LED',
-      'Localização nobre próxima à Beira-Mar',
-      'Apoio completo no financiamento bancário',
-      'Atendimento 24 horas com Dan Araújo',
+      'Condomínio fechado com segurança 24 horas',
+      '04 quartos sendo 02 suítes',
+      'Amplo espaço interno e quintal',
+      'Ideal para famílias que buscam tranquilidade',
+      'Consultoria completa de compra e financiamento',
+      'Atendimento direto: (99) 98200-0708',
     ],
     featured: true,
     published: true,
-    mainImage: danMeirelesVistamar,
-    gallery: [danMeirelesVistamar, danDiningHammock, danAptSeaview, danOpenLiving],
+    mainImage: lucasHousePergola,
+    gallery: [lucasHousePergola, lucasHouseWoodGarage, lucasEcopark3Ext, lucasEcopark3Patio],
     videoUrl: '',
     attachments: [],
     createdAt: new Date(Date.now() - 1000 * 60 * 30).toISOString(),
     updatedAt: new Date(Date.now() - 1000 * 60 * 30).toISOString(),
   },
   {
-    id: 'demo-dan-beiramar-221',
-    title: 'Breve Lançamento Beira-Mar — 221 m² (04 Suítes)',
-    slug: 'breve-lancamento-beira-mar-221m2-fortaleza',
-    code: 'DA-102',
-    price: 3850000,
+    id: 'demo-lucas-tres-poderes',
+    title: 'Apartamento Mobiliado Porteira Fechada — Ed. Exclusive, Três Poderes',
+    slug: 'apartamento-mobiliado-ed-exclusive-tres-poderes-imperatriz',
+    code: 'LS-102',
+    price: 420000,
     condoFee: 0,
     iptu: 0,
-    negotiationType: 'lancamento',
+    negotiationType: 'venda',
     propertyType: 'apartamento',
-    neighborhood: 'Beira-Mar',
-    city: 'Fortaleza',
-    state: 'CE',
-    address: 'Orla da Av. Beira-Mar, Fortaleza - CE',
-    area: 221,
-    builtArea: 221,
-    bedrooms: 4,
-    suites: 4,
-    bathrooms: 5,
-    parkingSpots: 3,
+    neighborhood: 'Três Poderes',
+    city: 'Imperatriz',
+    state: 'MA',
+    address: 'Ed. Exclusive — Bairro Três Poderes, Imperatriz - MA',
+    area: 72,
+    builtArea: 72,
+    bedrooms: 2,
+    suites: 1,
+    bathrooms: 2,
+    parkingSpots: 1,
     description:
-      'Breve lançamento exclusivo na Beira-Mar de Fortaleza com 221 m² privativos e 04 suítes espaçosas.\n\nArquitetura icônica de linhas curvas e fachada em vidro, área de lazer estilo resort com piscina com vista panorâmica, living de alto padrão e localização estratégica frente mar. Condições especiais de pré-lançamento (valor de referência demonstrativo — consulte tabela atualizada).\n\nAtendimento reservado diretamente com Dan Araújo (@danmorei.13, CRECI-CE 28075).',
+      'Apartamento mobiliado no modelo porteira fechada no Ed. Exclusive, bairro Três Poderes em Imperatriz - MA — pronto para morar ou investir.\n\nConta com 02 quartos, sala decorada com varanda e vista aberta da cidade, acabamento moderno e localização privilegiada em um dos bairros mais procurados de Imperatriz.\n\nAgende sua visita diretamente com Lucas Sarmento (@lucassarmento_corretor · CRECI-MA 8.354).',
     features: [
-      '221 m² privativos com 04 suítes',
-      'Localização privilegiada na Beira-Mar',
-      'Arquitetura contemporânea de alto padrão',
-      'Piscina e área de lazer completa',
-      '3 vagas de garagem',
-      'Condições exclusivas de breve lançamento',
+      'Porteira fechada — totalmente mobiliado',
+      'Ed. Exclusive no bairro Três Poderes',
+      '02 quartos confortáveis',
+      'Varanda com vista panorâmica da cidade',
+      'Pronto para morar ou gerar renda com locação',
+      'Assessoria completa com Lucas Sarmento',
     ],
     featured: true,
     published: true,
-    mainImage: danBeiramarTower,
-    gallery: [danBeiramarTower, danLivingLuxury, danRooftopPool, danCoastalTower],
+    mainImage: lucasAptTresPoderes,
+    gallery: [lucasAptTresPoderes, lucasAptSofa, lucasTresPoderesView, lucasLivingModern],
     videoUrl: '',
     attachments: [],
     createdAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
     updatedAt: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
   },
   {
-    id: 'demo-dan-piazza-luciano',
-    title: 'Residencial Piazza — Luciano Cavalcante',
-    slug: 'residencial-piazza-luciano-cavalcante-fortaleza',
-    code: 'DA-103',
-    price: 576426.57,
+    id: 'demo-lucas-parque-mansoes',
+    title: 'Casa Ampla no Parque das Mansões — Aceita Carro e Lote',
+    slug: 'casa-ampla-parque-das-mansoes-imperatriz',
+    code: 'LS-103',
+    price: 900000,
     condoFee: 0,
     iptu: 0,
     negotiationType: 'venda',
-    propertyType: 'apartamento',
-    neighborhood: 'Luciano Cavalcante',
-    city: 'Fortaleza',
-    state: 'CE',
-    address: 'Bairro Luciano Cavalcante, Fortaleza - CE',
-    area: 78,
-    builtArea: 78,
-    bedrooms: 3,
+    propertyType: 'casa',
+    neighborhood: 'Parque das Mansões',
+    city: 'Imperatriz',
+    state: 'MA',
+    address: 'Bairro Parque das Mansões, Imperatriz - MA',
+    area: 360,
+    builtArea: 240,
+    bedrooms: 4,
     suites: 2,
-    bathrooms: 3,
-    parkingSpots: 2,
+    bathrooms: 4,
+    parkingSpots: 4,
     description:
-      'Excelente oportunidade no Residencial Piazza, no bairro Luciano Cavalcante em Fortaleza - CE — região em constante valorização com fácil acesso aos principais eixos da cidade.\n\nCondomínio moderno com lazer completo, piscina, fachada contemporânea e planta inteligente ideal para famílias e investidores. Aproveite a consultoria completa de avaliação e aprovação bancária.\n\nFale diretamente com Dan Araújo (CRECI-CE 28075) pelo WhatsApp (85) 9669-9347.',
+      'Excelente casa ampla para famílias grandes no Parque das Mansões em Imperatriz - MA — valor de R$ 900.000 com facilidade de negociação: aceita carro e lote como parte do pagamento.\n\nTerreno generoso, living amplo com excelente iluminação natural, integração com área externa e espaço de sobra para receber amigos e família com conforto.\n\nFale diretamente com Lucas Sarmento (CRECI-MA 8.354) pelo WhatsApp (99) 98200-0708.',
     features: [
-      'Localização estratégica no Luciano Cavalcante',
-      'Área de lazer com piscina estilo resort',
-      'Planta funcional e bem ventilada',
-      'Alto potencial de valorização',
-      'Aceita financiamento bancário',
-      'Assessoria completa de crédito',
+      'Aceita carro e lote na negociação',
+      'Ideal para famílias grandes',
+      'Terreno amplo no Parque das Mansões',
+      'Ambientes internos amplos e iluminados',
+      'Garagem espaçosa para vários veículos',
+      'Negociação direta com Lucas Sarmento',
     ],
     featured: true,
     published: true,
-    mainImage: danGlassBuilding,
-    gallery: [danGlassBuilding, danResortPool, danTowerFortaleza, danOpenLiving],
+    mainImage: lucasParqueMansoes,
+    gallery: [lucasParqueMansoes, lucasLivingModern, lucasHouseWideInterior, lucasHouseWoodGarage],
     videoUrl: '',
     attachments: [],
     createdAt: new Date(Date.now() - 1000 * 60 * 90).toISOString(),
@@ -274,26 +295,26 @@ export const initialProperties: Property[] = [
 
 export const initialDevelopments: Development[] = [
   {
-    id: 'demo-dev-dan-beiramar',
-    name: 'Breve Lançamento Beira-Mar — 221 m²',
-    slug: 'breve-lancamento-beira-mar-221',
-    developer: 'Curadoria Exclusiva Dan Araújo',
-    status: 'lancamento',
-    minPrice: 3850000,
+    id: 'demo-dev-lucas-ecopark3',
+    name: 'Condomínio Fechado EcoPark 3',
+    slug: 'condominio-fechado-ecopark-3-imperatriz',
+    developer: 'Seleção Lucas Sarmento',
+    status: 'pronto',
+    minPrice: 680000,
     maxPrice: 0,
-    typologies: 'Unidades de 221 m² privativos com 04 suítes',
-    city: 'Fortaleza',
-    state: 'CE',
-    neighborhood: 'Beira-Mar',
+    typologies: 'Casas espaçosas com até 4 quartos sendo 2 suítes',
+    city: 'Imperatriz',
+    state: 'MA',
+    neighborhood: 'EcoPark 3',
     description:
-      'Breve lançamento exclusivo na Beira-Mar de Fortaleza com arquitetura contemporânea, fachada de vidro e lazer de alto padrão.',
-    deliveryDate: 'Consulte cronograma',
-    images: [danBeiramarTower, danLivingLuxury, danRooftopPool],
+      'Condomínio fechado em Imperatriz - MA com segurança 24 horas, excelente padrão de moradia e casas amplas pensadas para famílias.',
+    deliveryDate: 'Pronto para morar',
+    images: [lucasHousePergola, lucasEcopark3Ext, lucasEcopark3Patio],
     features: [
-      '04 suítes amplas (221 m²)',
-      'Fachada icônica na Beira-Mar',
-      'Lazer completo estilo resort',
-      'Atendimento reservado com Dan Araújo',
+      'Segurança 24 horas',
+      'Condomínio fechado familiar',
+      'Casas amplas com suítes',
+      'Atendimento com Lucas Sarmento',
     ],
     featured: true,
     published: true,
@@ -301,26 +322,26 @@ export const initialDevelopments: Development[] = [
     updatedAt: new Date().toISOString(),
   },
   {
-    id: 'demo-dev-dan-tonino',
-    name: 'Business Studios Tonino Lamborghini',
-    slug: 'business-studios-tonino-lamborghini-fortaleza',
-    developer: 'Seleção Dan Araújo',
-    status: 'lancamento',
-    minPrice: 950000,
+    id: 'demo-dev-lucas-exclusive',
+    name: 'Ed. Exclusive — Bairro Três Poderes',
+    slug: 'ed-exclusive-tres-poderes-imperatriz',
+    developer: 'Curadoria Lucas Sarmento',
+    status: 'pronto',
+    minPrice: 420000,
     maxPrice: 0,
-    typologies: 'Studios de grife internacional em Fortaleza',
-    city: 'Fortaleza',
-    state: 'CE',
-    neighborhood: 'Meireles',
+    typologies: 'Apartamentos de 2 quartos — opções mobiliadas porteira fechada',
+    city: 'Imperatriz',
+    state: 'MA',
+    neighborhood: 'Três Poderes',
     description:
-      'Empreendimento assinado de alto padrão com lobby de design exclusivo e forte atratividade para investimento em Fortaleza.',
-    deliveryDate: 'Consulte cronograma',
-    images: [danToninoLobby, danConnectLobby, danGlassBuilding],
+      'Localização estratégica no Três Poderes em Imperatriz - MA, ideal para quem busca praticidade, vista urbana e alto potencial de locação.',
+    deliveryDate: 'Pronto para morar',
+    images: [lucasAptTresPoderes, lucasAptSofa, lucasTresPoderesView],
     features: [
-      'Lobby assinado Tonino Lamborghini',
-      'Localização estratégica em Fortaleza',
-      'Alto padrão construtivo',
-      'Consultoria direta com Dan Araújo',
+      'Bairro Três Poderes',
+      'Opções mobiliadas porteira fechada',
+      'Excelente para morar ou investir',
+      'Consultoria direta CRECI-MA 8.354',
     ],
     featured: true,
     published: true,
@@ -331,21 +352,21 @@ export const initialDevelopments: Development[] = [
 
 export const initialLandingPages: LandingPage[] = [
   {
-    id: 'demo-lp-dan-meireles',
-    title: 'Apartamento Vista Mar no Meireles — R$ 1.090.000',
-    slug: 'apartamento-vista-mar-meireles',
-    headline: 'Vista Mar Exclusiva no Meireles',
+    id: 'demo-lp-lucas-ecopark3',
+    title: 'Condomínio EcoPark 3 — Casa Espaçosa 4 Quartos',
+    slug: 'condominio-ecopark-3-imperatriz',
+    headline: 'Espaço e Segurança 24h no EcoPark 3',
     subheadline:
-      'Apartamento de alto padrão em Fortaleza - CE com assessoria completa de financiamento bancário diretamente com Dan Araújo (CRECI-CE 28075).',
+      'Casa com 04 quartos sendo 02 suítes em condomínio fechado em Imperatriz - MA. Fale diretamente com Lucas Sarmento (CRECI-MA 8.354).',
     targetType: 'property',
-    targetId: 'demo-dan-meireles-vistamar',
-    bannerImage: danMeirelesVistamar,
-    gallery: [danMeirelesVistamar, danDiningHammock, danAptSeaview, danOpenLiving],
+    targetId: 'demo-lucas-ecopark3',
+    bannerImage: lucasHousePergola,
+    gallery: [lucasHousePergola, lucasHouseWoodGarage, lucasEcopark3Ext, lucasEcopark3Patio],
     highlights: [
-      'Localização nobre no Meireles',
-      'Vista mar e acabamento sofisticado',
-      'Aprovação de financiamento bancário',
-      'Atendimento 24h: (85) 9669-9347',
+      'Condomínio fechado com segurança 24h',
+      '04 quartos sendo 02 suítes',
+      'Localização privilegiada em Imperatriz - MA',
+      'WhatsApp direto: (99) 98200-0708',
     ],
     published: true,
     viewsCount: 0,

@@ -4,6 +4,7 @@ import { PropertyCard } from '../components/PropertyCard';
 import { Property, PropertyType, NegotiationType, ClientProfile, PROPERTY_TYPE_OPTIONS } from '../types';
 import { calculateSmartMatches } from '../lib/smartMatch';
 import { Search, RotateCcw, Home } from 'lucide-react';
+import { CinematicReveal, EditorialTextReveal } from '../components/motion/CinematicMotion';
 
 interface PropertiesPageProps {
   navigate: (route: string) => void;
@@ -85,24 +86,31 @@ export const PropertiesPage: React.FC<PropertiesPageProps> = ({ navigate, onOpen
   }, [smartMatchedResults, propertyType, minArea, sortBy]);
 
   const quickChips = [
-    { label: 'Apartamentos', apply: () => setPropertyType(propertyType === 'apartamento' ? 'todos' : 'apartamento'), active: propertyType === 'apartamento' },
     { label: 'Casas', apply: () => setPropertyType(propertyType === 'casa' ? 'todos' : 'casa'), active: propertyType === 'casa' },
-    { label: 'Meireles', apply: () => setSearchTerm(searchTerm === 'Meireles' ? '' : 'Meireles'), active: searchTerm === 'Meireles' },
-    { label: 'Beira-Mar', apply: () => setSearchTerm(searchTerm === 'Beira-Mar' ? '' : 'Beira-Mar'), active: searchTerm === 'Beira-Mar' },
-    { label: 'Luciano Cavalcante', apply: () => setSearchTerm(searchTerm === 'Luciano Cavalcante' ? '' : 'Luciano Cavalcante'), active: searchTerm === 'Luciano Cavalcante' },
-    { label: 'Aldeota', apply: () => setSearchTerm(searchTerm === 'Aldeota' ? '' : 'Aldeota'), active: searchTerm === 'Aldeota' },
+    { label: 'Apartamentos', apply: () => setPropertyType(propertyType === 'apartamento' ? 'todos' : 'apartamento'), active: propertyType === 'apartamento' },
+    { label: 'EcoPark 3', apply: () => setSearchTerm(searchTerm === 'EcoPark 3' ? '' : 'EcoPark 3'), active: searchTerm === 'EcoPark 3' },
+    { label: 'Três Poderes', apply: () => setSearchTerm(searchTerm === 'Três Poderes' ? '' : 'Três Poderes'), active: searchTerm === 'Três Poderes' },
+    { label: 'Parque das Mansões', apply: () => setSearchTerm(searchTerm === 'Parque das Mansões' ? '' : 'Parque das Mansões'), active: searchTerm === 'Parque das Mansões' },
+    { label: 'Jardim Tropical', apply: () => setSearchTerm(searchTerm === 'Jardim Tropical' ? '' : 'Jardim Tropical'), active: searchTerm === 'Jardim Tropical' },
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8F9FB] text-[#0F172A]">
-      <section className="bg-[#0B1220] text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-[#1E293B]">
-        <div className="max-w-7xl mx-auto space-y-2">
+    <div className="min-h-screen bg-[#F7F8FA] text-[#0B1220] overflow-x-clip">
+      <section className="relative film-grain bg-[#060B15] bg-architectural-grid text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-[#1E293B] overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-10 left-1/4 w-[680px] h-[260px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(201,162,39,0.16),transparent_68%)]"
+        />
+        <div className="max-w-7xl mx-auto space-y-2.5 relative z-10">
           <span className="text-[#D4AF37] text-xs uppercase tracking-[0.2em] font-semibold block">
-            Dan Araújo · Catálogo Completo
+            Lucas Sarmento · Catálogo Completo
           </span>
-          <h1 className="font-editorial text-3xl sm:text-5xl font-bold text-white tracking-tight">
-            Imóveis em Fortaleza - CE
-          </h1>
+          <EditorialTextReveal
+            as="h1"
+            immediate
+            text="Imóveis em Imperatriz - MA"
+            className="font-editorial text-3xl sm:text-5xl font-bold text-white tracking-tight"
+          />
           <p className="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
             {personalizedSummary}
           </p>
@@ -110,7 +118,7 @@ export const PropertiesPage: React.FC<PropertiesPageProps> = ({ navigate, onOpen
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 mb-8 shadow-sm space-y-5">
+        <CinematicReveal className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 mb-8 shadow-sm space-y-5">
           <div className="space-y-2">
             <label className="block text-xs font-semibold text-[#0B1220] uppercase tracking-wider">
               Busca por necessidade ou bairro
@@ -119,13 +127,13 @@ export const PropertiesPage: React.FC<PropertiesPageProps> = ({ navigate, onOpen
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               <input
                 type="text"
-                placeholder="Ex: Apartamento vista mar no Meireles, lançamento na Beira-Mar, Luciano Cavalcante..."
+                placeholder="Ex: Casa no EcoPark 3, apartamento mobiliado no Três Poderes, Parque das Mansões..."
                 value={searchTerm}
                 onChange={(e) => {
                   setSearchTerm(e.target.value);
                   handleUpdateProfile({ freeTextQuery: e.target.value });
                 }}
-                className="w-full pl-10 pr-20 py-3 rounded-lg bg-[#F8F9FB] border border-slate-300 text-sm text-[#0F172A] placeholder:text-slate-400 outline-none focus:border-[#0B1220]"
+                className="w-full pl-10 pr-20 py-3 rounded-lg bg-[#F8F9FB] border border-slate-300 text-base sm:text-sm text-[#0F172A] placeholder:text-slate-400 outline-none focus:border-[#0B1220]"
               />
               {searchTerm && (
                 <button
@@ -214,7 +222,7 @@ export const PropertiesPage: React.FC<PropertiesPageProps> = ({ navigate, onOpen
               <span>Limpar</span>
             </button>
           </div>
-        </div>
+        </CinematicReveal>
 
         <div className="mb-6 text-xs text-slate-500 tabular-nums">
           Exibindo <strong className="text-[#0B1220] font-semibold">{finalFilteredResults.length}</strong>{' '}
@@ -242,7 +250,7 @@ export const PropertiesPage: React.FC<PropertiesPageProps> = ({ navigate, onOpen
               Nenhum imóvel encontrado
             </h3>
             <p className="text-sm text-slate-600">
-              Amplie os filtros ou fale diretamente com Dan Araújo para curadoria personalizada.
+              Amplie os filtros ou fale diretamente com Lucas Sarmento para curadoria personalizada.
             </p>
             <button
               onClick={resetFilters}

@@ -3,7 +3,8 @@ import { useSettings } from '../contexts/SettingsContext';
 import { MessageCircle, Send, X, Instagram, ArrowRight, Minimize2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { trackEvent } from '../lib/analytics';
-import { DAN_ASSETS, DAN_INSTAGRAM_URL } from '../lib/seedData';
+import { LUCAS_ASSETS, LUCAS_INSTAGRAM_URL } from '../lib/seedData';
+import { MOTION_EASE } from './motion/CinematicMotion';
 
 interface ChatMessage {
   id: string;
@@ -25,21 +26,21 @@ export const VirtualAssistant: React.FC<{ onNavigate?: (route: string) => void }
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const cleanWhatsapp = (settings.whatsapp || '558596699347').replace(/\D/g, '');
+  const cleanWhatsapp = (settings.whatsapp || '5599982000708').replace(/\D/g, '');
   const whatsappUrl = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(
-    'Olá, Dan Araújo! Conversei com a assistente Sofia no seu site e gostaria de atendimento.'
+    'Olá, Lucas Sarmento! Estava conversando pelo atendimento do seu site e gostaria de falar com você.'
   )}`;
-  const instagramUrl = settings.instagramUrl || DAN_INSTAGRAM_URL;
+  const instagramUrl = settings.instagramUrl || LUCAS_INSTAGRAM_URL;
 
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'msg-welcome',
       sender: 'assistant',
-      text: 'Olá! Sou Sofia, consultora virtual de Dan Araújo (@danmorei.13, CRECI-CE 28075) em Fortaleza - CE. Trabalhamos com imóveis exclusivos de alto padrão, avaliação e aprovação de financiamento bancário — como posso ajudar você hoje?',
+      text: 'Olá! Sou Lucas Sarmento (@lucassarmento_corretor, CRECI-MA 8.354), seu corretor em Imperatriz - MA. Trabalho com Aluguel, Venda, Compra e Administração — como posso ajudar você hoje?',
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       actionButtons: [
-        { label: 'WhatsApp (85) 9669-9347', actionType: 'whatsapp', url: whatsappUrl },
-        { label: '@danmorei.13', actionType: 'instagram', url: instagramUrl },
+        { label: 'WhatsApp (99) 98200-0708', actionType: 'whatsapp', url: whatsappUrl },
+        { label: '@lucassarmento_corretor', actionType: 'instagram', url: instagramUrl },
       ],
     },
   ]);
@@ -49,7 +50,7 @@ export const VirtualAssistant: React.FC<{ onNavigate?: (route: string) => void }
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
       if (!hasOpenedBefore) {
         setHasOpenedBefore(true);
-        trackEvent('page_view', { targetId: 'virtual_assistant_open', targetTitle: 'Assistente Virtual Aberta' });
+        trackEvent('page_view', { targetId: 'direct_chat_open', targetTitle: 'Atendimento Lucas Sarmento Aberto' });
       }
     }
   }, [isOpen, messages, hasOpenedBefore]);
@@ -57,38 +58,39 @@ export const VirtualAssistant: React.FC<{ onNavigate?: (route: string) => void }
   const generateLocalResponse = (query: string): { text: string; buttons?: ChatMessage['actionButtons'] } => {
     const q = query.toLowerCase();
 
-    if (q.includes('meireles') || q.includes('vista mar') || q.includes('beira')) {
+    if (q.includes('ecopark') || q.includes('condom') || q.includes('segur')) {
       return {
-        text: 'Temos destaques frente mar e vista mar em Fortaleza - CE, incluindo apartamento no Meireles (R$ 1.090.000) e breve lançamento na Beira-Mar com 221 m² e 04 suítes.',
+        text: 'Tenho destaque no Condomínio Fechado EcoPark 3 em Imperatriz - MA: casa espaçosa com 04 quartos sendo 02 suítes e segurança 24 horas. Quer agendar uma visita?',
         buttons: [
           { label: 'Ver Imóveis', actionType: 'catalog' },
-          { label: 'Falar com Dan no WhatsApp', actionType: 'whatsapp', url: whatsappUrl },
+          { label: 'Me chamar no WhatsApp', actionType: 'whatsapp', url: whatsappUrl },
         ],
       };
     }
 
-    if (q.includes('financ') || q.includes('avalia') || q.includes('banco') || q.includes('credito')) {
+    if (q.includes('tres poderes') || q.includes('três poderes') || q.includes('mobili') || q.includes('exclusive') || q.includes('apart')) {
       return {
-        text: 'Dan Araújo é Especialista Avaliador de Imóveis e realiza a aprovação completa do seu financiamento bancário com agilidade e transparência.',
+        text: 'No bairro Três Poderes tenho apartamento mobiliado porteira fechada no Ed. Exclusive (02 quartos) — pronto para entrar e morar ou investir!',
         buttons: [
-          { label: 'WhatsApp (85) 9669-9347', actionType: 'whatsapp', url: whatsappUrl },
+          { label: 'Ver Catálogo', actionType: 'catalog' },
+          { label: 'WhatsApp (99) 98200-0708', actionType: 'whatsapp', url: whatsappUrl },
         ],
       };
     }
 
     if (q.includes('telefone') || q.includes('whatsapp') || q.includes('contato') || q.includes('hor') || q.includes('endereço')) {
       return {
-        text: 'Atendimento 24 horas! Dan Araújo (CRECI-CE 28075) atende em Fortaleza - CE pelo WhatsApp (85) 9669-9347 e Instagram @danmorei.13.',
+        text: 'Você fala diretamente comigo pelo WhatsApp (99) 98200-0708 ou no meu Instagram @lucassarmento_corretor. Atendo em Imperatriz - MA (CRECI-MA 8.354).',
         buttons: [
-          { label: 'Abrir WhatsApp (85) 9669-9347', actionType: 'whatsapp', url: whatsappUrl },
-          { label: '@danmorei.13', actionType: 'instagram', url: instagramUrl },
+          { label: 'Abrir WhatsApp (99) 98200-0708', actionType: 'whatsapp', url: whatsappUrl },
+          { label: '@lucassarmento_corretor', actionType: 'instagram', url: instagramUrl },
         ],
       };
     }
 
-    if (q.includes('piazza') || q.includes('luciano') || q.includes('tonino') || q.includes('studio')) {
+    if (q.includes('parque') || q.includes('mans') || q.includes('carro') || q.includes('lote') || q.includes('permuta')) {
       return {
-        text: 'Temos destaque no Residencial Piazza (Luciano Cavalcante, R$ 576.426,57) e nos Studios Tonino Lamborghini em Fortaleza.',
+        text: 'No Parque das Mansões tenho uma casa ampla de R$ 900.000 que aceita carro e lote na negociação! Me chama no WhatsApp que te passo todos os detalhes.',
         buttons: [
           { label: 'Ver Catálogo', actionType: 'catalog' },
           { label: 'Falar no WhatsApp', actionType: 'whatsapp', url: whatsappUrl },
@@ -98,10 +100,10 @@ export const VirtualAssistant: React.FC<{ onNavigate?: (route: string) => void }
 
     const count = properties.filter((p) => p.published).length;
     return {
-      text: `Temos ${count} imóveis em destaque em Fortaleza - CE selecionados por Dan Araújo (CRECI-CE 28075). Chame no WhatsApp (85) 9669-9347 ou acompanhe @danmorei.13.`,
+      text: `Tenho ${count} imóveis em destaque em Imperatriz - MA. Me conta o que você procura ou me chama direto no WhatsApp (99) 98200-0708 que encontro a melhor opção para você!`,
       buttons: [
-        { label: 'Chamar Dan no WhatsApp', actionType: 'whatsapp', url: whatsappUrl },
-        { label: '@danmorei.13', actionType: 'instagram', url: instagramUrl },
+        { label: 'Chamar no WhatsApp', actionType: 'whatsapp', url: whatsappUrl },
+        { label: '@lucassarmento_corretor', actionType: 'instagram', url: instagramUrl },
       ],
     };
   };
@@ -141,8 +143,8 @@ export const VirtualAssistant: React.FC<{ onNavigate?: (route: string) => void }
               text: data.reply,
               timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
               actionButtons: [
-                { label: 'WhatsApp (85) 9669-9347', actionType: 'whatsapp', url: whatsappUrl },
-                { label: '@danmorei.13', actionType: 'instagram', url: instagramUrl },
+                { label: 'WhatsApp (99) 98200-0708', actionType: 'whatsapp', url: whatsappUrl },
+                { label: '@lucassarmento_corretor', actionType: 'instagram', url: instagramUrl },
               ],
             },
           ]);
@@ -167,57 +169,83 @@ export const VirtualAssistant: React.FC<{ onNavigate?: (route: string) => void }
         },
       ]);
       setIsTyping(false);
-    }, 450);
+    }, 420);
   };
 
   const quickQuestions = [
-    'Apartamento vista mar Meireles',
-    'Lançamento Beira-Mar 221 m²',
-    'Aprovação de financiamento',
-    'Contato e WhatsApp',
+    'Casa no EcoPark 3',
+    'Apartamento Três Poderes',
+    'Casa Parque das Mansões',
+    'Seu WhatsApp e contato',
   ];
 
   return (
-    <aside aria-label="Consultora Virtual Dan Araújo" className="fixed bottom-6 left-6 z-40">
+    <aside
+      aria-label="Atendimento Lucas Sarmento"
+      className={
+        isOpen
+          ? 'fixed left-3 right-3 bottom-3 sm:left-6 sm:right-auto sm:bottom-6 z-50'
+          : 'fixed bottom-4 left-3 sm:bottom-6 sm:left-6 z-40'
+      }
+    >
       {!isOpen && (
-        <button
+        <motion.button
+          whileHover={{ scale: 1.04, y: -2 }}
+          whileTap={{ scale: 0.98 }}
+          transition={{ duration: 0.2, ease: MOTION_EASE }}
           onClick={() => setIsOpen(true)}
-          className="group flex items-center gap-3 bg-[#0B1220] text-white p-1.5 sm:pr-4 rounded-full shadow-2xl hover:bg-[#111B2E] border border-[#C9A227]/60 transition-colors focus:outline-none focus:ring-2 focus:ring-[#C9A227]"
-          title="Falar com Sofia — Dan Araújo"
+          className="group flex items-center gap-3 glass-obsidian text-white p-1.5 sm:pr-4 rounded-full shadow-2xl border border-[#C9A227]/60 hover:border-[#EBD27B] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A227]"
+          title="Falar com Lucas Sarmento"
         >
           <img
-            src={DAN_ASSETS.avatarCircle}
-            alt="Dan Araújo"
+            src={settings.avatarUrl || LUCAS_ASSETS.avatarCircle}
+            alt="Lucas Sarmento"
             referrerPolicy="no-referrer"
-            className="w-10 h-10 rounded-full object-cover object-top border border-[#C9A227]/40 shrink-0"
+            onError={(e) => {
+              const target = e.currentTarget;
+              if (target.dataset.fallbackApplied) return;
+              target.dataset.fallbackApplied = '1';
+              target.src = LUCAS_ASSETS.avatarCircle;
+            }}
+            className="w-10 h-10 rounded-full object-cover object-top border border-[#C9A227]/50 shrink-0"
           />
-          <div className="hidden sm:flex flex-col text-left">
-            <span className="text-xs font-semibold text-white">Sofia · Consultoria</span>
-            <span className="text-[10px] text-[#D4AF37]">Dan Araújo</span>
+          <div className="hidden sm:flex flex-col text-left leading-tight">
+            <span className="text-xs font-semibold text-white">Lucas Sarmento</span>
+            <span className="text-[10px] text-[#D9B643]">Fala com o seu &quot;Corretor&quot;</span>
           </div>
-        </button>
+        </motion.button>
       )}
 
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 16 }}
+            initial={{ opacity: 0, scale: 0.94, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 16 }}
-            transition={{ duration: 0.2 }}
-            className="w-[340px] sm:w-[390px] h-[500px] max-h-[82vh] bg-[#F8F9FB] border border-slate-200 rounded-xl shadow-2xl flex flex-col overflow-hidden text-[#0F172A]"
+            exit={{ opacity: 0, scale: 0.94, y: 18 }}
+            transition={{ duration: 0.24, ease: MOTION_EASE }}
+            className="w-full sm:w-[392px] h-[min(510px,calc(100dvh-96px))] max-w-full bg-[#F7F8FA] border border-slate-200 rounded-xl shadow-2xl flex flex-col overflow-hidden text-[#0B1220]"
           >
-            <div className="bg-[#0B1220] text-white px-4 py-3.5 flex items-center justify-between border-b border-[#1E293B]">
-              <div className="flex items-center gap-3">
+            <div className="bg-[#060B15] bg-architectural-grid text-white px-4 py-3.5 flex items-center justify-between border-b border-[#1E293B]">
+              <div className="flex items-center gap-3 min-w-0">
                 <img
-                  src={DAN_ASSETS.avatarCircle}
-                  alt="Dan Araújo"
+                  src={settings.avatarUrl || LUCAS_ASSETS.avatarCircle}
+                  alt="Lucas Sarmento"
                   referrerPolicy="no-referrer"
-                  className="w-9 h-9 rounded-full object-cover object-top border border-[#C9A227]/40 shrink-0"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    if (target.dataset.fallbackApplied) return;
+                    target.dataset.fallbackApplied = '1';
+                    target.src = LUCAS_ASSETS.avatarCircle;
+                  }}
+                  className="w-10 h-10 rounded-full object-cover object-top border border-[#C9A227]/60 shrink-0"
                 />
                 <div>
-                  <span className="font-editorial text-sm font-bold text-white block">Sofia</span>
-                  <span className="text-[11px] text-slate-300 block">Dan Araújo · CRECI 28075</span>
+                  <span className="font-editorial text-sm font-bold text-white block leading-tight">
+                    Lucas Sarmento
+                  </span>
+                  <span className="text-[11px] text-[#D9B643] block">
+                    Corretor · CRECI-MA 8.354
+                  </span>
                 </div>
               </div>
 
@@ -239,25 +267,24 @@ export const VirtualAssistant: React.FC<{ onNavigate?: (route: string) => void }
               </div>
             </div>
 
-            <div className="flex-1 p-4 overflow-y-auto space-y-3 text-xs bg-[#F8F9FB]">
+            <div className="flex-1 p-4 overflow-y-auto space-y-3 text-xs bg-[#F7F8FA]">
               {messages.map((msg) => (
-                <div
+                <motion.div
                   key={msg.id}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25, ease: MOTION_EASE }}
                   className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
                 >
                   <div
                     className={`max-w-[85%] rounded-lg px-3.5 py-2.5 leading-relaxed ${
                       msg.sender === 'user'
                         ? 'bg-[#0B1220] text-white'
-                        : 'bg-white border border-slate-200 text-[#0F172A]'
+                        : 'bg-white border border-slate-200 text-[#0B1220] shadow-xs'
                     }`}
                   >
                     <p className="whitespace-pre-line">{msg.text}</p>
-                    <span
-                      className={`text-[10px] mt-1 block text-right tabular-nums ${
-                        msg.sender === 'user' ? 'text-slate-400' : 'text-slate-400'
-                      }`}
-                    >
+                    <span className="text-[10px] mt-1 block text-right tabular-nums text-slate-400">
                       {msg.timestamp}
                     </span>
                   </div>
@@ -286,7 +313,7 @@ export const VirtualAssistant: React.FC<{ onNavigate?: (route: string) => void }
                               href={btn.url || instagramUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#0B1220] hover:bg-[#1E293B] text-[#D4AF37] text-[11px] font-semibold transition-colors"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#0B1220] hover:bg-[#1E293B] text-[#D9B643] text-[11px] font-semibold transition-colors"
                             >
                               <Instagram className="w-3 h-3" />
                               <span>{btn.label}</span>
@@ -310,11 +337,13 @@ export const VirtualAssistant: React.FC<{ onNavigate?: (route: string) => void }
                       })}
                     </div>
                   )}
-                </div>
+                </motion.div>
               ))}
 
               {isTyping && (
-                <div className="text-[11px] text-slate-500 pl-1">Sofia está escrevendo...</div>
+                <div className="text-[11px] text-slate-500 pl-1">
+                  Lucas Sarmento está escrevendo...
+                </div>
               )}
               <div ref={messagesEndRef} />
             </div>
@@ -324,7 +353,7 @@ export const VirtualAssistant: React.FC<{ onNavigate?: (route: string) => void }
                 <button
                   key={idx}
                   onClick={() => handleSendMessage(q)}
-                  className="px-2.5 py-1 rounded-md bg-[#F8F9FB] hover:bg-[#C9A227]/15 border border-slate-200 text-[#0B1220] text-[10px] whitespace-nowrap font-medium transition-colors"
+                  className="px-2.5 py-1 rounded-md bg-[#F7F8FA] hover:bg-[#C9A227]/15 border border-slate-200 text-[#0B1220] text-[10px] whitespace-nowrap font-medium transition-colors"
                 >
                   {q}
                 </button>
@@ -340,15 +369,15 @@ export const VirtualAssistant: React.FC<{ onNavigate?: (route: string) => void }
             >
               <input
                 type="text"
-                placeholder="Ex: Apartamento vista mar no Meireles..."
+                placeholder="Ex: Quero ver a casa no EcoPark 3..."
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
-                className="flex-1 px-3 py-2 text-xs rounded-md border border-slate-300 focus:outline-none focus:border-[#0B1220] text-slate-800"
+                className="flex-1 min-w-0 px-3 py-2 text-base sm:text-xs rounded-md border border-slate-300 focus:outline-none focus:border-[#0B1220] text-slate-800"
               />
               <button
                 type="submit"
                 disabled={!inputText.trim()}
-                className="p-2 bg-[#C9A227] hover:bg-[#D4AF37] text-[#0B1220] rounded-md disabled:opacity-40 transition-colors"
+                className="p-2.5 sm:p-2 bg-[#C9A227] hover:bg-[#D9B643] text-[#0B1220] rounded-md disabled:opacity-40 transition-colors btn-gold-shimmer shrink-0"
                 aria-label="Enviar mensagem"
               >
                 <Send className="w-4 h-4" />

@@ -31,7 +31,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Check local mock admin session for admin@x.com if Firebase Auth has not provisioned the user yet
   const [isLocalAdmin, setIsLocalAdmin] = useState<boolean>(() => {
-    return localStorage.getItem('dan_araujo_admin_session') === 'true';
+    return localStorage.getItem('lucas_sarmento_admin_session') === 'true';
   });
 
   useEffect(() => {
@@ -93,8 +93,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             return;
           } catch {
             // Fallback to local admin session if Email Auth provider is disabled in Firebase console
-            if (pass === 'admin4321' || localStorage.getItem('dan_araujo_admin_custom_pass') === pass) {
-              localStorage.setItem('dan_araujo_admin_session', 'true');
+            if (pass === 'admin4321' || localStorage.getItem('lucas_sarmento_admin_custom_pass') === pass) {
+              localStorage.setItem('lucas_sarmento_admin_session', 'true');
               setIsLocalAdmin(true);
               setIsAdmin(true);
               return;
@@ -103,8 +103,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
 
         // Direct check for default temporary credentials
-        if (pass === 'admin4321' || localStorage.getItem('dan_araujo_admin_custom_pass') === pass) {
-          localStorage.setItem('dan_araujo_admin_session', 'true');
+        if (pass === 'admin4321' || localStorage.getItem('lucas_sarmento_admin_custom_pass') === pass) {
+          localStorage.setItem('lucas_sarmento_admin_session', 'true');
           setIsLocalAdmin(true);
           setIsAdmin(true);
           return;
@@ -115,6 +115,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const logout = async () => {
+    localStorage.removeItem('lucas_sarmento_admin_session');
     localStorage.removeItem('dan_araujo_admin_session');
     localStorage.removeItem('goldville_admin_session');
     localStorage.removeItem('savio_admin_session');
@@ -127,7 +128,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (auth.currentUser) {
       await updatePassword(auth.currentUser, newPass);
     } else {
-      localStorage.setItem('dan_araujo_admin_custom_pass', newPass);
+      localStorage.setItem('lucas_sarmento_admin_custom_pass', newPass);
     }
   };
 

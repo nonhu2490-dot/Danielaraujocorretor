@@ -29,8 +29,8 @@ export const LeadModal: React.FC<LeadModalProps> = ({
   const [interestType, setInterestType] = useState<LeadInterest>(defaultInterest);
   const [message, setMessage] = useState(
     propertyTitle
-      ? `Olá, Dan Araújo! Tenho interesse no imóvel "${propertyTitle}"${propertyCode ? ` (Cód: ${propertyCode})` : ''} e gostaria de agendar uma visita.`
-      : 'Olá, Dan Araújo! Gostaria de agendar uma conversa sobre imóveis exclusivos em Fortaleza - CE.'
+      ? `Olá, Lucas Sarmento! Tenho interesse no imóvel "${propertyTitle}"${propertyCode ? ` (Cód: ${propertyCode})` : ''} e gostaria de agendar uma visita.`
+      : 'Olá, Lucas Sarmento! Gostaria de agendar uma conversa sobre imóveis em Imperatriz - MA.'
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -39,8 +39,8 @@ export const LeadModal: React.FC<LeadModalProps> = ({
     setInterestType(defaultInterest);
     setMessage(
       propertyTitle
-        ? `Olá, Dan Araújo! Tenho interesse no imóvel "${propertyTitle}"${propertyCode ? ` (Cód: ${propertyCode})` : ''} e gostaria de agendar uma visita.`
-        : 'Olá, Dan Araújo! Gostaria de agendar uma conversa sobre imóveis exclusivos em Fortaleza - CE.'
+        ? `Olá, Lucas Sarmento! Tenho interesse no imóvel "${propertyTitle}"${propertyCode ? ` (Cód: ${propertyCode})` : ''} e gostaria de agendar uma visita.`
+        : 'Olá, Lucas Sarmento! Gostaria de agendar uma conversa sobre imóveis em Imperatriz - MA.'
     );
   }, [propertyTitle, propertyCode, defaultInterest, isOpen]);
 
@@ -85,14 +85,14 @@ export const LeadModal: React.FC<LeadModalProps> = ({
     }
   };
 
-  const cleanWhatsapp = (settings.whatsapp || '558596699347').replace(/\D/g, '');
+  const cleanWhatsapp = (settings.whatsapp || '5599982000708').replace(/\D/g, '');
   const directWhatsappUrl = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(
-    `Olá, Dan Araújo! Sou ${name || 'um cliente do seu site'}. ${message}`
+    `Olá, Lucas Sarmento! Sou ${name || 'um cliente do seu site'}. ${message}`
   )}`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070D19]/80 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-lg bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-2xl text-[#0F172A] max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#070D19]/80 backdrop-blur-sm animate-fadeIn">
+      <div className="relative w-full max-w-lg bg-white border border-slate-200 rounded-xl p-5 sm:p-8 shadow-2xl text-[#0F172A] max-h-[90dvh] overflow-y-auto">
         <button
           onClick={onClose}
           className="absolute top-5 right-5 text-slate-400 hover:text-slate-700 p-1.5 rounded-md bg-slate-100 hover:bg-slate-200 transition-colors"
@@ -104,15 +104,15 @@ export const LeadModal: React.FC<LeadModalProps> = ({
         {!isSubmitted ? (
           <div>
             <span className="text-xs uppercase tracking-widest text-[#9A7A12] font-semibold block mb-1">
-              Dan Araújo · {settings.creci || 'CRECI-CE 28075'}
+              Lucas Sarmento · {settings.creci || 'CRECI-MA 8.354'}
             </span>
             <h3 className="font-editorial text-xl sm:text-2xl font-bold text-[#0B1220] mb-1">
-              Atendimento Exclusivo 24h
+              Fala com o seu &quot;Corretor&quot;
             </h3>
             <p className="text-sm text-slate-600 mb-6 leading-relaxed">
               {propertyTitle
-                ? `Atendimento direto com Dan Araújo sobre: ${propertyTitle}`
-                : 'Avaliação, financiamento bancário e imóveis exclusivos de alto padrão em Fortaleza - CE.'}
+                ? `Atendimento direto com Lucas Sarmento sobre: ${propertyTitle}`
+                : 'Aluguel, venda, compra e administração em Imperatriz - MA.'}
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -138,7 +138,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                   <input
                     type="tel"
                     required
-                    placeholder="(85) 99000-0000"
+                    placeholder="(99) 99000-0000"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full px-4 py-2.5 rounded-lg bg-[#F8F9FB] border border-slate-300 focus:border-[#0B1220] focus:ring-1 focus:ring-[#0B1220] text-sm text-[#0F172A] outline-none"
@@ -214,7 +214,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
               Solicitação Recebida
             </h3>
             <p className="text-sm text-slate-600 mb-6 leading-relaxed">
-              Obrigado, <strong className="text-[#0B1220]">{name}</strong>. Seus dados foram enviados para Dan Araújo (CRECI-CE 28075), que retornará rapidamente.
+              Obrigado, <strong className="text-[#0B1220]">{name}</strong>. Seus dados foram enviados para Lucas Sarmento (CRECI-MA 8.354), que retornará rapidamente.
             </p>
 
             <div className="space-y-3">
@@ -225,7 +225,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                 className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20BA5A] text-white font-bold py-3 rounded-lg text-sm transition-colors"
               >
                 <MessageCircle className="w-4 h-4 fill-white" />
-                <span>Chamar no WhatsApp (85) 9669-9347</span>
+                <span>Chamar no WhatsApp (99) 98200-0708</span>
               </a>
               <button
                 onClick={() => {

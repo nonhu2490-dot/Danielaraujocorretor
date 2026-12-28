@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useSettings } from '../contexts/SettingsContext';
 import { Property } from '../types';
-import { DAN_ASSETS } from '../lib/seedData';
+import { LUCAS_ASSETS } from '../lib/seedData';
 import { MessageCircle, CheckCircle2, Copy, Check, Send } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { trackEvent } from '../lib/analytics';
+import { CinematicReveal, EditorialTextReveal, ParallaxMedia } from '../components/motion/CinematicMotion';
 
 interface LandingPageViewProps {
   slug: string;
@@ -52,8 +53,8 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ slug, navigate
     linkedProperty = properties.find((p) => p.id === landingPage.targetId);
   }
 
-  const cleanWhatsapp = (settings.whatsapp || '558596699347').replace(/\D/g, '');
-  const directWhatsappText = `Olá, Dan Araújo! Vi a página especial "${landingPage.title}" no seu site e gostaria de receber informações.`;
+  const cleanWhatsapp = (settings.whatsapp || '5599982000708').replace(/\D/g, '');
+  const directWhatsappText = `Olá, Lucas Sarmento! Vi a página especial "${landingPage.title}" no seu site e gostaria de receber informações.`;
   const whatsappUrl = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(directWhatsappText)}`;
 
   const handleCopyLink = () => {
@@ -69,7 +70,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ slug, navigate
     setLeadSubmitting(true);
     try {
       const urlParams = new URLSearchParams(window.location.search);
-      const campaign = urlParams.get('utm_campaign') || 'Landing Page Dan Araújo';
+      const campaign = urlParams.get('utm_campaign') || 'Landing Page Lucas Sarmento';
       const utmSource = urlParams.get('utm_source') || 'Instagram';
 
       await submitLead({
@@ -104,25 +105,30 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ slug, navigate
 
   return (
     <div className="min-h-screen bg-[#F8F9FB] text-[#0F172A]">
-      <section className="relative min-h-[75vh] flex items-center justify-center py-20 px-4 bg-[#070D19]">
+      <section className="relative min-h-[75vh] flex items-center justify-center py-20 px-4 bg-[#070D19] overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img
-            src={landingPage.bannerImage || DAN_ASSETS.meirelesVistamar}
-            alt={landingPage.title}
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover"
-          />
+          <ParallaxMedia className="w-full h-full" offset={36}>
+            <img
+              src={landingPage.bannerImage || LUCAS_ASSETS.housePergola}
+              alt={landingPage.title}
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover"
+            />
+          </ParallaxMedia>
           <div className="absolute inset-0 bg-gradient-to-t from-[#070D19] via-[#070D19]/80 to-[#070D19]/60" />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-5">
           <span className="text-xs uppercase tracking-[0.2em] text-[#D4AF37] font-semibold block">
-            Dan Araújo · {settings.creci || 'CRECI-CE 28075'}
+            Lucas Sarmento · {settings.creci || 'CRECI-MA 8.354'}
           </span>
 
-          <h1 className="font-editorial text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight">
-            {landingPage.headline || landingPage.title}
-          </h1>
+          <EditorialTextReveal
+            as="h1"
+            immediate
+            text={landingPage.headline || landingPage.title}
+            className="font-editorial text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight"
+          />
 
           <p className="text-sm sm:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed">
             {landingPage.subheadline}
@@ -142,7 +148,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ slug, navigate
               className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#25D366] hover:bg-[#20BA5A] text-white font-semibold text-xs uppercase tracking-wider"
             >
               <MessageCircle className="w-4 h-4 fill-white" />
-              <span>WhatsApp (85) 9669-9347</span>
+              <span>WhatsApp (99) 98200-0708</span>
             </a>
             <button
               onClick={handleCopyLink}
@@ -157,7 +163,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ slug, navigate
 
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
-          <div className="space-y-4">
+          <CinematicReveal className="space-y-4">
             <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#0B1220]">
               Destaques da Oportunidade
             </h2>
@@ -176,14 +182,14 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ slug, navigate
                 </div>
               </div>
             )}
-          </div>
+          </CinematicReveal>
 
-          <div id="formulario" className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 shadow-lg">
+          <CinematicReveal delay={0.1} id="formulario" className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 shadow-lg">
             <h3 className="font-editorial text-xl sm:text-2xl font-bold text-[#0B1220] mb-1">
               Solicitar Condições
             </h3>
             <p className="text-xs text-slate-500 mb-6">
-              Atendimento direto com Dan Araújo ({settings.creci || 'CRECI-CE 28075'}).
+              Atendimento direto com Lucas Sarmento ({settings.creci || 'CRECI-MA 8.354'}).
             </p>
 
             {!leadSuccess ? (
@@ -224,7 +230,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ slug, navigate
               <div className="py-6 text-center space-y-3">
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
                 <h4 className="font-editorial text-xl font-bold text-[#0B1220]">Cadastro confirmado</h4>
-                <p className="text-xs text-slate-600">Dan Araújo entrará em contato via WhatsApp.</p>
+                <p className="text-xs text-slate-600">Lucas Sarmento entrará em contato via WhatsApp.</p>
                 <a
                   href={whatsappUrl}
                   target="_blank"
@@ -236,7 +242,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ slug, navigate
                 </a>
               </div>
             )}
-          </div>
+          </CinematicReveal>
         </div>
       </section>
 

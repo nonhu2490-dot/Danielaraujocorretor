@@ -1,4 +1,5 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
+import { MotionConfig } from 'motion/react';
 import { AuthProvider } from './contexts/AuthContext';
 import { SettingsProvider, useSettings } from './contexts/SettingsContext';
 import { Navbar } from './components/Navbar';
@@ -6,6 +7,7 @@ import { Footer } from './components/Footer';
 import { FloatingSocialButtons } from './components/FloatingSocialButtons';
 import { LeadModal } from './components/LeadModal';
 import { CinematicIntro } from './components/CinematicIntro';
+import { ScrollProgressBar } from './components/motion/CinematicMotion';
 import { HomePage } from './pages/HomePage';
 import { Property, LeadInterest } from './types';
 
@@ -35,7 +37,7 @@ const VirtualAssistant = lazy(() =>
   import('./components/VirtualAssistant').then((m) => ({ default: m.VirtualAssistant }))
 );
 
-const INTRO_SESSION_KEY = 'dan_araujo_intro_seen_v2';
+const INTRO_SESSION_KEY = 'lucas_sarmento_intro_seen_v3';
 
 const PageFallback: React.FC = () => (
   <div className="min-h-[60vh] bg-[#F8F9FB] flex items-center justify-center">
@@ -125,9 +127,11 @@ function MainRouter() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8F9FB] text-[#0F172A] font-sans selection:bg-[#C9A227]/25 selection:text-[#0B1220]">
+      {!isAdminPage && <ScrollProgressBar />}
+
       {showIntro && !isAdminPage && (
         <CinematicIntro
-          brandName={settings.commercialName || 'Dan Araújo'}
+          brandName={settings.commercialName || 'Lucas Sarmento'}
           onComplete={handleIntroComplete}
         />
       )}
@@ -154,7 +158,7 @@ function MainRouter() {
           propertyCode={selectedProperty?.code}
           customMessage={
             selectedProperty
-              ? `Olá, Dan! Gostaria de falar sobre o imóvel ${selectedProperty.title} (Cód: ${selectedProperty.code}) anunciado no seu site.`
+              ? `Olá, Lucas! Gostaria de falar sobre o imóvel ${selectedProperty.title} (Cód: ${selectedProperty.code}) anunciado no seu site.`
               : undefined
           }
         />
@@ -174,10 +178,12 @@ function MainRouter() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <SettingsProvider>
-        <MainRouter />
-      </SettingsProvider>
-    </AuthProvider>
+    <MotionConfig reducedMotion="user">
+      <AuthProvider>
+        <SettingsProvider>
+          <MainRouter />
+        </SettingsProvider>
+      </AuthProvider>
+    </MotionConfig>
   );
 }
